@@ -75,7 +75,9 @@ public class Settings {
 
     public boolean mailTestMode() { return "json".equals(get("MAIL_TRANSPORT")); }
 
-    public boolean mailEnabled() { return mailTestMode() || has("SMTP_USER", "SMTP_PASS"); }
+    public boolean mailEnabled() {
+        return mailTestMode() || has("BREVO_API_KEY") || has("SMTP_USER", "SMTP_PASS");
+    }
 
     public boolean aiConfigured() { return get("ANTHROPIC_API_KEY") != null; }
 

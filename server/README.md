@@ -71,6 +71,7 @@ Java'ga doimiy ishlaydigan server kerak (Netlify Java'ni ishga tushira olmaydi).
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | "Google orqali kirish" | yo'q |
 | `SMTP_USER`, `SMTP_PASS` | Gmail va App password — "Parolni unutdim" | yo'q |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM` | Gmail bo'lmasa | yo'q |
+| `BREVO_API_KEY`, `MAIL_FROM` | Xatlarni Brevo HTTPS API orqali yuborish (SMTP bloklangan hostinglar, masalan Render Free) | yo'q |
 | `CONTACT_EMAIL` | Aloqa formasidagi xabarlar shu emailga ham keladi | yo'q |
 | `PAYME_MERCHANT_ID`, `PAYME_KEY`, `PAYME_TEST` | Payme | yo'q |
 | `CLICK_SERVICE_ID`, `CLICK_MERCHANT_ID`, `CLICK_SECRET_KEY` | Click | yo'q |

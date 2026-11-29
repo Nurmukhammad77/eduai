@@ -1,7 +1,16 @@
 package uz.eduai.auth;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -26,10 +35,13 @@ public class MailService {
 
     private final JavaMailSender sender;
     private final Settings settings;
+    private final ObjectMapper json;
+    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
-    public MailService(JavaMailSender sender, Settings settings) {
+    public MailService(JavaMailSender sender, Settings settings, ObjectMapper json) {
         this.sender = sender;
         this.settings = settings;
+        this.json = json;
     }
 
     public boolean enabled() {
@@ -41,6 +53,10 @@ public class MailService {
             outbox.add(mail);
             return;
         }
+        if (settings.get("BREVO_API_KEY") != null) {
+            sendWithBrevo(mail);
+            return;
+        }
         MimeMessage message = sender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
         helper.setFrom(settings.get("SMTP_FROM", settings.get("SMTP_USER")), "EDUAI");
@@ -49,6 +65,34 @@ public class MailService {
         if (mail.html() != null) helper.setText(mail.text(), mail.html());
         else helper.setText(mail.text());
         sender.send(message);
+    }
+
+    /**
+     * Sends through Brevo's HTTPS API (https://api.brevo.com). Needed on hosts that block
+     * SMTP ports, such as Render's free plan. BREVO_API_KEY + MAIL_FROM (a sender address
+     * verified in Brevo, e.g. your Gmail).
+     */
+    private void sendWithBrevo(Mail mail) throws Exception {
+        String from = settings.get("MAIL_FROM", settings.get("SMTP_FROM", settings.get("SMTP_USER")));
+        if (from == null) throw new IllegalStateException("MAIL_FROM is not set");
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("sender", Map.of("name", "EDUAI", "email", from));
+        body.put("to", List.of(Map.of("email", mail.to())));
+        body.put("subject", mail.subject());
+        body.put("textContent", mail.text());
+        if (mail.html() != null) body.put("htmlContent", mail.html());
+        HttpRequest req = HttpRequest.newBuilder(URI.create(settings.get("BREVO_API_URL", "https://api.brevo.com/v3/smtp/email")))
+                .timeout(Duration.ofSeconds(20))
+                .header("api-key", settings.get("BREVO_API_KEY"))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
+                .build();
+        HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
+        if (res.statusCode() / 100 != 2) {
+            throw new IllegalStateException("Brevo HTTP " + res.statusCode() + ": "
+                    + res.body().substring(0, Math.min(300, res.body().length())));
+        }
     }
 
     public static Mail resetPassword(String to, String name, String url) {

@@ -62,7 +62,7 @@ Kodda o'zgartirish bo'lsa — menga ayting: men GitHub'ga yuklayman, Render **o'
 | Kalit | Nima uchun |
 |---|---|
 | `ANTHROPIC_API_KEY` | AI vositalari |
-| `SMTP_USER`, `SMTP_PASS` | "Parolni unutdim" xatlari (Gmail App password) |
+| `BREVO_API_KEY`, `MAIL_FROM` | "Parolni unutdim" xatlari. Render bepul tarifda Gmail (SMTP) portlarini bloklaydi, shuning uchun xatlar Brevo orqali yuboriladi (kuniga 300 ta bepul). `MAIL_FROM` — Brevo'da tasdiqlangan email |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google bilan kirish. Google Console'da redirect URI: `https://eduai-xxxx.onrender.com/api/auth/callback/google` |
 | `CONTACT_EMAIL` | Aloqa formasidagi xabarlar emailga ham kelsin |
 
