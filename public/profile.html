@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil — EDUAI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- seo -->
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="app-body" data-page="profile">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="app.html" aria-label="EDUAI — bosh panel">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="11" fill="#2E4268"/>
+          <path d="M9 16.5c3.6-1.3 7.2-1 13 1.6v14.4c-5.8-2.6-9.4-2.9-13-1.6z" fill="#fff"/>
+          <path d="M35 16.5c-3.6-1.3-7.2-1-13 1.6v14.4c5.8-2.6 9.4-2.9 13-1.6z" fill="#fff" opacity=".72"/>
+          <path d="M31 6.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F2E6D3"/>
+        </svg>
+        <span>EDU<b>AI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sayt menyusi">
+        <a href="features.html">Imkoniyatlar</a>
+        <a href="pro.html">Narxlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <button type="button" data-contact aria-haspopup="dialog" aria-expanded="false">Aloqa</button>
+      </nav>
+      <div class="app-user">
+        <span class="usage-pill" id="usage-pill" hidden></span>
+        <button class="btn btn-ghost btn-sm" type="button" id="logout">Chiqish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app" hidden>
+    <div class="container app-layout">
+      <nav class="app-side" id="side" aria-label="Vositalar"></nav>
+      <section class="panel">
+        <div class="tool-head">
+          <h1>Profil</h1>
+          <p>Hisobingiz, obunangiz va sozlamalar.</p>
+        </div>
+
+        <div class="profile-top">
+          <article class="card-box profile-card">
+            <span class="profile-avatar" id="pf-avatar" aria-hidden="true"></span>
+            <div class="profile-id">
+              <h2 id="pf-name">…</h2>
+              <p id="pf-email"></p>
+              <small id="pf-since"></small>
+            </div>
+            <div class="profile-counts" id="pf-counts"></div>
+          </article>
+
+          <article class="card-box sub-card" id="sub-card">
+            <h2>Obuna</h2>
+            <div id="sub-body"><p class="muted">Yuklanmoqda…</p></div>
+          </article>
+        </div>
+
+        <article class="card-box">
+          <h2>To‘lovlar tarixi</h2>
+          <div class="table-wrap"><table class="results-table">
+            <thead><tr><th>Sana</th><th>Usul</th><th>Summa</th><th>Muddat</th><th>Holat</th></tr></thead>
+            <tbody id="pay-history"><tr><td colspan="5" class="muted">Yuklanmoqda…</td></tr></tbody>
+          </table></div>
+        </article>
+
+        <div class="settings-grid">
+          <article class="card-box">
+            <h2>Ism</h2>
+            <form class="mini-form" id="name-form">
+              <div class="field">
+                <label for="pf-name-input">Ismingiz</label>
+                <input id="pf-name-input" name="name" type="text" maxlength="100" required>
+              </div>
+              <p class="form-message" role="status" hidden></p>
+              <button class="btn btn-primary btn-sm" type="submit">Saqlash</button>
+            </form>
+          </article>
+
+          <article class="card-box" id="password-box" hidden>
+            <h2>Parol</h2>
+            <form class="mini-form" id="password-form">
+              <div class="field">
+                <label for="pf-current">Joriy parol</label>
+                <input id="pf-current" name="current" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="pf-new">Yangi parol <span class="optional">(kamida 8 ta belgi)</span></label>
+                <input id="pf-new" name="next" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+              </div>
+              <p class="form-message" role="status" hidden></p>
+              <button class="btn btn-primary btn-sm" type="submit">Parolni o‘zgartirish</button>
+            </form>
+          </article>
+
+          <article class="card-box">
+            <h2>Kirish usullari</h2>
+            <ul class="login-methods" id="login-methods"></ul>
+            <button class="btn btn-ghost btn-sm" type="button" id="pf-link-google" hidden>Google hisobini ulash</button>
+          </article>
+
+          <article class="card-box">
+            <h2>Ko‘rinish</h2>
+            <div class="segmented theme-pick" role="radiogroup" aria-label="Mavzu">
+              <label><input type="radio" name="theme" value="light"><span>Yorug‘</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>Qorong‘i</span></label>
+              <label><input type="radio" name="theme" value="system"><span>Tizim</span></label>
+            </div>
+            <p class="muted theme-note">“Tizim” — qurilmangiz sozlamasiga qarab avtomatik.</p>
+          </article>
+        </div>
+
+        <div class="profile-footer">
+          <button class="btn btn-ghost" type="button" id="pf-logout">Hisobdan chiqish</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

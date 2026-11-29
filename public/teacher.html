@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Teacher — EDUAI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- seo -->
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="app-body" data-page="teacher">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="app.html" aria-label="EDUAI — bosh panel">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="11" fill="#2E4268"/>
+          <path d="M9 16.5c3.6-1.3 7.2-1 13 1.6v14.4c-5.8-2.6-9.4-2.9-13-1.6z" fill="#fff"/>
+          <path d="M35 16.5c-3.6-1.3-7.2-1-13 1.6v14.4c5.8-2.6 9.4-2.9 13-1.6z" fill="#fff" opacity=".72"/>
+          <path d="M31 6.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F2E6D3"/>
+        </svg>
+        <span>EDU<b>AI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sayt menyusi">
+        <a href="features.html">Imkoniyatlar</a>
+        <a href="pro.html">Narxlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <button type="button" data-contact aria-haspopup="dialog" aria-expanded="false">Aloqa</button>
+      </nav>
+      <div class="app-user">
+        <span class="usage-pill" id="usage-pill" hidden></span>
+        <button class="btn btn-ghost btn-sm" type="button" id="logout">Chiqish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app" hidden>
+    <div class="container app-layout">
+      <nav class="app-side" id="side" aria-label="Vositalar"></nav>
+      <section class="chat" aria-label="AI Teacher suhbati">
+        <div class="chat-bar">
+          <span class="chat-title" id="chat-title">Yangi suhbat</span>
+          <div class="chat-actions">
+            <a class="btn btn-ghost btn-sm" href="archive.html">Arxiv</a>
+            <button class="btn btn-ghost btn-sm" type="button" id="new-chat">+ Yangi suhbat</button>
+          </div>
+        </div>
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-empty" id="chat-empty">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1z"/></svg>
+            </div>
+            <h1>AI Teacher</h1>
+            <p>Istalgan mavzuda savol bering — sodda tilda, misollar bilan tushuntiraman va javobingizni tekshiraman.</p>
+            <div class="suggestions">
+              <button type="button" class="suggestion">Fotosintez nima?</button>
+              <button type="button" class="suggestion">Kasrlarni qanday qo‘shaman?</button>
+              <button type="button" class="suggestion">Present Perfect qachon ishlatiladi?</button>
+            </div>
+          </div>
+          <div class="chat-list" id="chat-list" aria-live="polite"></div>
+        </div>
+
+        <div class="limit-banner" data-limit-banner hidden>
+          <p><strong>Bepul urinishlar tugadi.</strong> Pro bilan har kuni 30 tagacha AI so‘rovi.</p>
+          <a class="btn btn-primary btn-sm" href="pro.html">Pro’ga o‘tish</a>
+        </div>
+        <form class="composer" id="composer">
+          <label class="visually-hidden" for="question">Savolingiz</label>
+          <textarea id="question" rows="1" maxlength="4000" placeholder="Savolingizni yozing..." required></textarea>
+          <button class="send-btn" type="submit" aria-label="Yuborish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

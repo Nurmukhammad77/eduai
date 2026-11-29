@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Flashcards — EDUAI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- seo -->
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="app-body" data-page="cards">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="app.html" aria-label="EDUAI — bosh panel">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="11" fill="#2E4268"/>
+          <path d="M9 16.5c3.6-1.3 7.2-1 13 1.6v14.4c-5.8-2.6-9.4-2.9-13-1.6z" fill="#fff"/>
+          <path d="M35 16.5c-3.6-1.3-7.2-1-13 1.6v14.4c5.8-2.6 9.4-2.9 13-1.6z" fill="#fff" opacity=".72"/>
+          <path d="M31 6.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F2E6D3"/>
+        </svg>
+        <span>EDU<b>AI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sayt menyusi">
+        <a href="features.html">Imkoniyatlar</a>
+        <a href="pro.html">Narxlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <button type="button" data-contact aria-haspopup="dialog" aria-expanded="false">Aloqa</button>
+      </nav>
+      <div class="app-user">
+        <span class="usage-pill" id="usage-pill" hidden></span>
+        <button class="btn btn-ghost btn-sm" type="button" id="logout">Chiqish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app" hidden>
+    <div class="container app-layout">
+      <nav class="app-side" id="side" aria-label="Vositalar"></nav>
+      <section class="panel">
+        <div class="tool-head">
+          <h1>Smart Flashcards</h1>
+          <p>Yodlash kartochkalari. Qanchalik yaxshi bilsangiz, kartochka shuncha kechroq qaytadi.</p>
+        </div>
+
+        <div id="cards-home">
+          <h2 class="section-label">Mening to‘plamlarim</h2>
+          <div class="deck-list" id="deck-list"></div>
+
+          <details class="new-deck" id="new-deck">
+            <summary>+ Yangi to‘plam yaratish</summary>
+            <form class="tool-form" id="cards-form">
+            <div class="segmented" role="radiogroup" aria-label="Manba">
+              <label><input type="radio" name="source" value="topic" checked><span>Mavzu</span></label>
+              <label><input type="radio" name="source" value="material"><span>O‘z matnim</span></label>
+            </div>
+            <div class="field" data-source="topic">
+              <label for="cards-topic">Mavzu</label>
+              <input id="cards-topic" name="topic" type="text" maxlength="200" placeholder="Masalan: Hujayra tuzilishi">
+            </div>
+            <div class="field" data-source="material" hidden>
+              <label for="cards-material">Dars matni</label>
+              <textarea id="cards-material" name="material" rows="7" maxlength="30000" placeholder="Konspekt yoki darslikdan matnni shu yerga qo‘ying"></textarea>
+            </div>
+            <div class="field">
+              <label for="cards-count">Soni</label>
+              <select id="cards-count" name="count"><option value="10" selected>10 ta</option><option value="15">15 ta</option><option value="20">20 ta</option></select>
+            </div>
+              <p class="form-message" role="alert" hidden></p>
+              <button class="btn btn-primary" type="submit">Kartochkalar yaratish <span class="arrow" aria-hidden="true">→</span></button>
+            </form>
+          </details>
+
+          <div class="limit-banner" data-limit-banner hidden>
+            <p><strong>Bepul urinishlar tugadi.</strong> Pro bilan har kuni 30 tagacha AI so‘rovi.</p>
+            <a class="btn btn-primary btn-sm" href="pro.html">Pro’ga o‘tish</a>
+          </div>
+        </div>
+
+        <div class="review" id="review" hidden>
+          <div class="review-top">
+            <button class="btn btn-ghost btn-sm" type="button" id="review-back">← To‘plamlar</button>
+            <span class="review-count" id="review-count"></span>
+          </div>
+          <h2 id="review-title"></h2>
+          <div class="flashcard" id="flashcard">
+            <p class="fc-front" id="fc-front"></p>
+            <p class="fc-back" id="fc-back" hidden></p>
+          </div>
+          <button class="btn btn-primary" type="button" id="fc-show">Javobni ko‘rish</button>
+          <div class="grades" id="fc-grades" hidden>
+            <button type="button" class="grade again" data-grade="again">Bilmadim<small>10 daqiqada</small></button>
+            <button type="button" class="grade hard" data-grade="hard">Qiyin<small>tezroq</small></button>
+            <button type="button" class="grade good" data-grade="good">Bildim<small>keyinroq</small></button>
+            <button type="button" class="grade easy" data-grade="easy">Oson<small>ancha keyin</small></button>
+          </div>
+          <div class="review-done" id="review-done" hidden>
+            <h3>Barakalla! 🎉</h3>
+            <p>Bu to‘plamda hozircha takrorlanadigan kartochka qolmadi.</p>
+            <button class="btn btn-ghost btn-sm" type="button" id="review-all">Baribir hammasini takrorlash</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/cards.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+server/target
+netlify
+node_modules
+tools
+.claude
+*.zip
+.env

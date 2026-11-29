@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arxiv — EDUAI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- seo -->
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="app-body" data-page="archive">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="app.html" aria-label="EDUAI — bosh panel">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="11" fill="#2E4268"/>
+          <path d="M9 16.5c3.6-1.3 7.2-1 13 1.6v14.4c-5.8-2.6-9.4-2.9-13-1.6z" fill="#fff"/>
+          <path d="M35 16.5c-3.6-1.3-7.2-1-13 1.6v14.4c5.8-2.6 9.4-2.9 13-1.6z" fill="#fff" opacity=".72"/>
+          <path d="M31 6.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F2E6D3"/>
+        </svg>
+        <span>EDU<b>AI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sayt menyusi">
+        <a href="features.html">Imkoniyatlar</a>
+        <a href="pro.html">Narxlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <button type="button" data-contact aria-haspopup="dialog" aria-expanded="false">Aloqa</button>
+      </nav>
+      <div class="app-user">
+        <span class="usage-pill" id="usage-pill" hidden></span>
+        <button class="btn btn-ghost btn-sm" type="button" id="logout">Chiqish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app" hidden>
+    <div class="container app-layout">
+      <nav class="app-side" id="side" aria-label="Vositalar"></nav>
+      <section class="panel">
+        <div class="tool-head">
+          <h1>Arxiv</h1>
+          <p>AI ustozga bergan savollaringiz va yuklagan fayllaringiz.</p>
+        </div>
+
+        <div class="segmented archive-tabs" role="tablist">
+          <label><input type="radio" name="archive-tab" value="chats" checked><span>Savollar</span></label>
+          <label><input type="radio" name="archive-tab" value="docs"><span>Fayllar</span></label>
+        </div>
+
+        <div class="archive-list" id="archive-chats"></div>
+        <div class="archive-list" id="archive-docs" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/archive.js"></script>
+</body>
+</html>

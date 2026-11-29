@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDUAI — Shaxsiy AI ustozingiz</title>
+  <meta name="description" content="EDUAI — o‘zbek tilidagi aqlli o‘quv platformasi. AI ustoz, konspekt, testlar, kartochkalar va natijalar tahlili. Dastlabki 3 marta bepul.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- seo -->
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://eduai-uz.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EDUAI">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:url" content="https://eduai-uz.netlify.app/">
+  <meta property="og:title" content="EDUAI — Shaxsiy AI ustozingiz">
+  <meta property="og:description" content="EDUAI — o‘zbek tilidagi aqlli o‘quv platformasi. AI ustoz, konspekt, testlar, kartochkalar va natijalar tahlili. Dastlabki 3 marta bepul.">
+  <meta property="og:image" content="https://eduai-uz.netlify.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EDUAI — shaxsiy AI ustozingiz bilan tezroq o‘rganing">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "EDUAI",
+        "url": "https://eduai-uz.netlify.app/",
+        "logo": "https://eduai-uz.netlify.app/assets/apple-touch-icon.png",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+998938620604",
+          "contactType": "customer support",
+          "availableLanguage": [
+            "uz"
+          ]
+        },
+        "sameAs": [
+          "https://t.me/n7matov"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "EDUAI",
+        "url": "https://eduai-uz.netlify.app/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "uz",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Bepul",
+            "price": "0",
+            "priceCurrency": "UZS"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (30 kun)",
+            "price": "49000",
+            "priceCurrency": "UZS"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Bepul sinash qanday ishlaydi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ro‘yxatdan o‘ting va istalgan AI vositasidan jami 3 marta bepul foydalaning. Bank kartasi kerak emas. Bepul urinishlar bitta qurilmaga bir marta beriladi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pro qanday to‘lanadi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bir martalik to‘lov — 30 kunga. Kartangizdan avtomatik pul yechilmaydi: muddat tugagach, xohlasangiz yana to‘laysiz. To‘lov Payme, Click yoki Uzum orqali."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pro’da qancha foydalanish mumkin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kuniga 30 tagacha AI so‘rovi — barcha vositalar uchun jami. Natijalar, arxiv va kartochkalarni takrorlash cheklanmagan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI javoblari doim to‘g‘rimi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ko‘p hollarda to‘g‘ri va tushunarli, lekin AI ba’zan xato qilishi mumkin. Muhim ma’lumotlarni darslik yoki o‘qituvchingiz bilan tekshiring."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Savollarim va fayllarim kimga ko‘rinadi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Faqat sizga. Ular shaxsiy Arxivingizda saqlanadi va istalgan paytda o‘chirishingiz mumkin. Batafsil: Maxfiylik siyosati."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="EDUAI — bosh sahifa">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="11" fill="#2E4268"/>
+          <path d="M9 16.5c3.6-1.3 7.2-1 13 1.6v14.4c-5.8-2.6-9.4-2.9-13-1.6z" fill="#fff"/>
+          <path d="M35 16.5c-3.6-1.3-7.2-1-13 1.6v14.4c5.8-2.6 9.4-2.9 13-1.6z" fill="#fff" opacity=".72"/>
+          <path d="M31 6.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F2E6D3"/>
+        </svg>
+        <span>EDU<b>AI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Asosiy menyu">
+        <a href="features.html">Imkoniyatlar</a>
+        <a href="#narxlar">Narxlar</a>
+        <a href="about.html">Biz haqimizda</a>
+        <button type="button" data-contact aria-haspopup="dialog" aria-expanded="false">Aloqa</button>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-login" href="login.html">Kirish</a>
+        <a class="btn btn-primary btn-sm" href="signup.html">Bepul boshlash</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-text">
+          <h1>Shaxsiy <em>AI ustozingiz</em> bilan tezroq o‘rganing.</h1>
+          <p>Savol bering, konspekt oling, test yeching — dastlabki 3 marta bepul.</p>
+          <a class="btn btn-primary btn-lg" href="signup.html">Bepul boshlash <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mockup">
+            <svg viewBox="20 16 1000 548" font-family="Inter, system-ui, sans-serif" role="img" aria-label="EDUAI ilovasi: AI ustoz bilan suhbat, tekshirilgan javob, haftalik natija va yodlash kartochkasi">
+              <defs>
+                <linearGradient id="mNavy" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3B5384"/>
+                  <stop offset="1" stop-color="#22324F"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="20" y="16" width="1000" height="548" fill="#fff"/>
+
+              <!-- Browser bar -->
+              <circle cx="48" cy="42" r="5.5" fill="#ECE6DC"/>
+              <circle cx="66" cy="42" r="5.5" fill="#ECE6DC"/>
+              <circle cx="84" cy="42" r="5.5" fill="#ECE6DC"/>
+              <rect x="420" y="30" width="200" height="24" rx="12" fill="#F4F1EB"/>
+              <text x="520" y="46.5" text-anchor="middle" font-size="12" fill="#85878F">eduai.uz</text>
+              <line x1="20" y1="68" x2="1020" y2="68" stroke="#ECE6DC"/>
+
+              <!-- Sidebar -->
+              <rect x="20" y="68" width="210" height="496" fill="#FAF8F4"/>
+              <line x1="230" y1="68" x2="230" y2="564" stroke="#ECE6DC"/>
+              <rect x="40" y="90" width="28" height="28" rx="8" fill="url(#mNavy)"/>
+              <path d="M45.5 99.5c2.2-.8 4.4-.6 8.5 1v9c-4.1-1.6-6.3-1.8-8.5-1z" fill="#fff"/>
+              <path d="M62.5 99.5c-2.2-.8-4.4-.6-8.5 1v9c4.1-1.6 6.3-1.8 8.5-1z" fill="#fff" opacity=".72"/>
+              <text x="78" y="110" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="800" fill="#25262B">EDU<tspan fill="#2E4268">AI</tspan></text>
+
+              <rect x="34" y="140" width="182" height="36" rx="10" fill="#E8EDF6"/>
+              <rect x="48" y="150" width="16" height="16" rx="5" fill="#2E4268"/>
+              <text x="74" y="163" font-size="14" font-weight="600" fill="#2E4268">AI Teacher</text>
+              <rect x="48" y="194" width="16" height="16" rx="5" fill="#D4CEC3"/>
+              <text x="74" y="207" font-size="14" fill="#5B5D66">Smart PDF</text>
+              <rect x="48" y="238" width="16" height="16" rx="5" fill="#D4CEC3"/>
+              <text x="74" y="251" font-size="14" fill="#5B5D66">Testlar</text>
+              <rect x="48" y="282" width="16" height="16" rx="5" fill="#D4CEC3"/>
+              <text x="74" y="295" font-size="14" fill="#5B5D66">Kartochkalar</text>
+              <rect x="48" y="326" width="16" height="16" rx="5" fill="#D4CEC3"/>
+              <text x="74" y="339" font-size="14" fill="#5B5D66">Natijalar</text>
+
+              <rect x="34" y="450" width="182" height="96" rx="16" fill="url(#mNavy)"/>
+              <text x="50" y="478" font-size="14" font-weight="600" fill="#fff">Pro’ga o‘ting</text>
+              <text x="50" y="497" font-size="12" fill="#C9D2E3">Kuniga 30 ta so‘rov</text>
+              <rect x="50" y="511" width="78" height="24" rx="12" fill="#fff"/>
+              <text x="89" y="527" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2E4268">Obuna</text>
+
+              <!-- Chat -->
+              <text x="258" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#25262B">AI Teacher</text>
+
+              <rect x="520" y="128" width="184" height="44" rx="16" fill="url(#mNavy)"/>
+              <text x="542" y="155" font-size="15" font-weight="500" fill="#fff">Fotosintez nima?</text>
+
+              <circle cx="270" cy="212" r="16" fill="url(#mNavy)"/>
+              <path d="M270 203l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="#fff"/>
+              <rect x="298" y="194" width="406" height="138" rx="16" fill="#F4F1EB"/>
+              <text x="320" y="224" font-size="14" font-weight="600" fill="#25262B">Oddiy qilib aytganda:</text>
+              <rect x="320" y="240" width="340" height="8" rx="4" fill="#DCD5C9"/>
+              <rect x="320" y="257" width="296" height="8" rx="4" fill="#DCD5C9"/>
+              <rect x="320" y="274" width="220" height="8" rx="4" fill="#DCD5C9"/>
+              <rect x="320" y="294" width="186" height="26" rx="8" fill="#fff"/>
+              <text x="334" y="311" font-size="12.5" font-weight="500" fill="#2E4268">Quyosh + suv → glyukoza</text>
+
+              <rect x="298.5" y="348.5" width="405" height="51" rx="14" fill="#fff" stroke="#ECE6DC"/>
+              <circle cx="324" cy="374" r="11" fill="#2E4268"/>
+              <path d="M319 374l3.5 3.5 6.5-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="346" y="379" font-size="14" font-weight="500" fill="#25262B">To‘g‘ri javob! Keyingi savol →</text>
+
+              <rect x="258.5" y="488.5" width="445" height="51" rx="25.5" fill="#fff" stroke="#ECE6DC"/>
+              <text x="284" y="519" font-size="14" fill="#9A9CA3">Savolingizni yozing...</text>
+              <circle cx="678" cy="514" r="18" fill="url(#mNavy)"/>
+              <path d="M671 514h13M679 508l6 6-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Right panel -->
+              <line x1="730" y1="68" x2="730" y2="564" stroke="#ECE6DC"/>
+
+              <rect x="750.5" y="88.5" width="249" height="189" rx="18" fill="#fff" stroke="#ECE6DC"/>
+              <text x="770" y="116" font-size="13" font-weight="600" fill="#25262B">Haftalik natija</text>
+              <circle cx="875" cy="196" r="50" fill="none" stroke="#E4E9F2" stroke-width="12"/>
+              <circle cx="875" cy="196" r="50" fill="none" stroke="#2E4268" stroke-width="12" stroke-linecap="round" stroke-dasharray="245 314.2" transform="rotate(-90 875 196)"/>
+              <text x="875" y="205" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="26" font-weight="800" fill="#25262B">78%</text>
+
+              <rect x="750.5" y="294.5" width="249" height="129" rx="18" fill="#fff" stroke="#ECE6DC"/>
+              <text x="770" y="322" font-size="13" font-weight="600" fill="#25262B">Faollik</text>
+              <rect x="772" y="374" width="18" height="30" rx="5" fill="#E4E9F2"/>
+              <rect x="804" y="358" width="18" height="46" rx="5" fill="#E4E9F2"/>
+              <rect x="836" y="366" width="18" height="38" rx="5" fill="#E4E9F2"/>
+              <rect x="868" y="344" width="18" height="60" rx="5" fill="#E4E9F2"/>
+              <rect x="900" y="352" width="18" height="52" rx="5" fill="#E4E9F2"/>
+              <rect x="932" y="336" width="18" height="68" rx="5" fill="#E4E9F2"/>
+              <rect x="964" y="326" width="18" height="78" rx="5" fill="#2E4268"/>
+
+              <rect x="750" y="440" width="250" height="104" rx="18" fill="url(#mNavy)"/>
+              <text x="875" y="488" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#fff">Mitoz</text>
+              <text x="875" y="514" text-anchor="middle" font-size="12" fill="#C9D2E3">Javobni ko‘rish</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="imkoniyatlar">
+      <div class="container">
+        <div class="section-head">
+          <h2>Beshta aqlli yordamchi — <em>bitta platformada.</em></h2>
+          <p>O‘qish, yodlash va o‘zini tekshirish uchun kerak bo‘lgan hamma narsa.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg viewBox="0 0 320 200" font-family="Inter, system-ui, sans-serif" role="img" aria-label="AI ustoz savolga misol bilan javob beradi">
+                <rect x="150" y="18" width="150" height="36" rx="13" fill="#2E4268"/>
+                <text x="168" y="41" font-size="13" font-weight="500" fill="#fff">Kasr nima?</text>
+                <circle cx="34" cy="82" r="13" fill="#2E4268"/>
+                <path d="M34 74.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff"/>
+                <rect x="56.5" y="66.5" width="229" height="111" rx="14" fill="#fff" stroke="#E5DFD4"/>
+                <rect x="74" y="84" width="170" height="8" rx="4" fill="#DCD5C9"/>
+                <rect x="74" y="100" width="128" height="8" rx="4" fill="#DCD5C9"/>
+                <rect x="74" y="122" width="64" height="38" rx="10" fill="#EFF2F7"/>
+                <text x="106" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#2E4268">1/2</text>
+                <text x="156" y="147" text-anchor="middle" font-size="16" fill="#85878F">=</text>
+                <rect x="174" y="122" width="64" height="38" rx="10" fill="#EFF2F7"/>
+                <text x="206" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#2E4268">0,5</text>
+                <circle cx="282" cy="172" r="15" fill="#2E4268" stroke="#EFF2F7" stroke-width="4"/>
+                <path d="M275.5 172l4.5 4.5 8-8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>AI Teacher</h3>
+            <p>Istalgan mavzuda savol bering. AI sodda tilda, misollar bilan tushuntiradi.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg viewBox="0 0 320 200" font-family="Inter, system-ui, sans-serif" role="img" aria-label="PDF fayldan qisqa konspekt tayyorlanadi">
+                <rect x="28.5" y="20.5" width="103" height="149" rx="12" fill="#fff" stroke="#E5DFD4"/>
+                <rect x="44" y="36" width="38" height="20" rx="5" fill="#2E4268"/>
+                <text x="63" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">PDF</text>
+                <rect x="44" y="70" width="72" height="7" rx="3.5" fill="#DCD5C9"/>
+                <rect x="44" y="84" width="60" height="7" rx="3.5" fill="#DCD5C9"/>
+                <rect x="38" y="96" width="84" height="17" rx="5" fill="#E4E9F2"/>
+                <rect x="44" y="101" width="66" height="7" rx="3.5" fill="#9AA8C2"/>
+                <rect x="44" y="120" width="72" height="7" rx="3.5" fill="#DCD5C9"/>
+                <rect x="44" y="134" width="54" height="7" rx="3.5" fill="#DCD5C9"/>
+                <rect x="44" y="148" width="66" height="7" rx="3.5" fill="#DCD5C9"/>
+                <path d="M146 95h28" stroke="#2E4268" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M167 87l9 8-9 8" fill="none" stroke="#2E4268" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="190.5" y="28.5" width="103" height="133" rx="12" fill="#fff" stroke="#E5DFD4"/>
+                <rect x="204" y="44" width="56" height="9" rx="4.5" fill="#25262B" opacity=".85"/>
+                <rect x="198" y="85" width="88" height="24" rx="6" fill="#EFF2F7"/>
+                <circle cx="210" cy="73" r="4" fill="#2E4268"/><rect x="222" y="69" width="58" height="8" rx="4" fill="#DCD5C9"/>
+                <circle cx="210" cy="97" r="4" fill="#2E4268"/><rect x="222" y="93" width="50" height="8" rx="4" fill="#9AA8C2"/>
+                <circle cx="210" cy="121" r="4" fill="#2E4268"/><rect x="222" y="117" width="56" height="8" rx="4" fill="#DCD5C9"/>
+                <circle cx="210" cy="145" r="4" fill="#2E4268"/><rect x="222" y="141" width="44" height="8" rx="4" fill="#DCD5C9"/>
+              </svg>
+            </div>
+            <h3>Smart PDF</h3>
+            <p>PDF yoki Word yuklang. Konspekt, terminlar va qisqa xulosa tayyor.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg viewBox="0 0 320 200" font-family="Inter, system-ui, sans-serif" role="img" aria-label="Avtomatik test, to‘g‘ri javob belgilangan">
+                <rect x="44.5" y="14.5" width="231" height="171" rx="16" fill="#fff" stroke="#E5DFD4"/>
+                <rect x="64" y="34" width="150" height="9" rx="4.5" fill="#25262B" opacity=".85"/>
+                <rect x="64" y="51" width="104" height="8" rx="4" fill="#DCD5C9"/>
+                <rect x="64.5" y="74.5" width="191" height="25" rx="9" fill="#fff" stroke="#E5DFD4"/>
+                <circle cx="80" cy="87" r="7" fill="none" stroke="#DCD5C9" stroke-width="1.5"/>
+                <rect x="96" y="83" width="90" height="8" rx="4" fill="#DCD5C9"/>
+                <rect x="64.75" y="106.75" width="190.5" height="24.5" rx="9" fill="#EFF2F7" stroke="#2E4268" stroke-width="1.5"/>
+                <circle cx="80" cy="119" r="8" fill="#2E4268"/>
+                <path d="M76.5 119l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="96" y="115" width="110" height="8" rx="4" fill="#9AA8C2"/>
+                <rect x="64.5" y="138.5" width="191" height="25" rx="9" fill="#fff" stroke="#E5DFD4"/>
+                <circle cx="80" cy="151" r="7" fill="none" stroke="#DCD5C9" stroke-width="1.5"/>
+                <rect x="96" y="147" width="76" height="8" rx="4" fill="#DCD5C9"/>
+              </svg>
+            </div>
+            <h3>AI Test Generator</h3>
+            <p>Dars materialidan testlar yaratadi va xatolaringizni tushuntiradi.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg viewBox="0 0 320 200" font-family="Inter, system-ui, sans-serif" role="img" aria-label="Yodlash kartochkalari va takrorlash jadvali">
+                <rect x="88" y="26" width="150" height="100" rx="14" fill="#E4E9F2" transform="rotate(-9 163 76)"/>
+                <rect x="88.5" y="26.5" width="149" height="99" rx="14" fill="#fff" stroke="#E5DFD4" transform="rotate(5 163 76)"/>
+                <rect x="82" y="28" width="156" height="104" rx="14" fill="#2E4268"/>
+                <text x="160" y="78" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="600" fill="#fff">Mitoz</text>
+                <text x="160" y="102" text-anchor="middle" font-size="11" fill="#C9D2E3">Javobni ko‘rish</text>
+                <line x1="76" y1="162" x2="244" y2="162" stroke="#DCD5C9" stroke-width="2"/>
+                <circle cx="76" cy="162" r="6" fill="#2E4268"/>
+                <circle cx="132" cy="162" r="6" fill="#2E4268"/>
+                <circle cx="188" cy="162" r="6" fill="#fff" stroke="#2E4268" stroke-width="2"/>
+                <circle cx="244" cy="162" r="6" fill="#fff" stroke="#DCD5C9" stroke-width="2"/>
+                <text x="76" y="188" text-anchor="middle" font-size="10.5" fill="#5B5D66">1 kun</text>
+                <text x="132" y="188" text-anchor="middle" font-size="10.5" fill="#5B5D66">3 kun</text>
+                <text x="188" y="188" text-anchor="middle" font-size="10.5" fill="#5B5D66">7 kun</text>
+                <text x="244" y="188" text-anchor="middle" font-size="10.5" fill="#5B5D66">14 kun</text>
+              </svg>
+            </div>
+            <h3>Smart Flashcards</h3>
+            <p>Yodlash kartochkalari. Takrorlash vaqti sizga moslashadi.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg viewBox="0 0 320 200" font-family="Inter, system-ui, sans-serif" role="img" aria-label="Natijalar o‘sishi grafigi va o‘zlashtirish darajasi">
+                <rect x="20.5" y="16.5" width="279" height="167" rx="16" fill="#fff" stroke="#E5DFD4"/>
+                <rect x="40" y="34" width="80" height="9" rx="4.5" fill="#25262B" opacity=".85"/>
+                <line x1="36" y1="160" x2="164" y2="160" stroke="#E5DFD4"/>
+                <rect x="42" y="120" width="16" height="40" rx="4" fill="#E4E9F2"/>
+                <rect x="66" y="102" width="16" height="58" rx="4" fill="#E4E9F2"/>
+                <rect x="90" y="110" width="16" height="50" rx="4" fill="#E4E9F2"/>
+                <rect x="114" y="82" width="16" height="78" rx="4" fill="#E4E9F2"/>
+                <rect x="138" y="64" width="16" height="96" rx="4" fill="#2E4268"/>
+                <circle cx="230" cy="100" r="38" fill="none" stroke="#E4E9F2" stroke-width="11"/>
+                <circle cx="230" cy="100" r="38" fill="none" stroke="#2E4268" stroke-width="11" stroke-linecap="round" stroke-dasharray="205.4 238.8" transform="rotate(-90 230 100)"/>
+                <text x="230" y="107" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="600" fill="#25262B">86%</text>
+                <text x="230" y="164" text-anchor="middle" font-size="11" fill="#5B5D66">O‘zlashtirish</text>
+              </svg>
+            </div>
+            <h3>Progress Analytics</h3>
+            <p>Natijalar, kuchli va zaif tomonlaringiz — bir qarashda.</p>
+          </article>
+
+        </div>
+
+        <div class="more">
+          <a class="btn btn-ghost" href="features.html">Barcha imkoniyatlar <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES: HOW IT WORKS ============ -->
+    <section class="steps-section" id="qanday-ishlaydi">
+      <div class="container">
+        <div class="section-head">
+          <h2>Uch qadamda <em>boshlang.</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Ro‘yxatdan o‘ting</h3>
+            <p>Bir daqiqada hisob oching. Bank kartasi shart emas.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>3 marta bepul sinang</h3>
+            <p>Istalgan imkoniyatni o‘zingiz sinab ko‘ring.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>Pro’ga o‘ting</h3>
+            <p>Har kuni foydalaning va o‘sishingizni kuzating.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES: PRICING ============ -->
+    <!-- Narxni o‘zgartirish uchun quyidagi "49 000" qiymatini tahrirlang -->
+    <section id="narxlar">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Oddiy narx. <em>Katta natija.</em></h2>
+          <p>Avval bepul sinab ko‘ring, keyin o‘zingizga qulay paytda Pro’ga o‘ting.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="plan">
+            <h3>Bepul</h3>
+            <p class="desc">Platforma bilan tanishish uchun.</p>
+            <p class="price">0 <span>so‘m</span></p>
+            <ul class="checks">
+              <li>3 ta bepul foydalanish</li>
+              <li>Barcha 5 ta imkoniyat</li>
+              <li>Bank kartasi talab qilinmaydi</li>
+            </ul>
+            <a class="btn btn-ghost" href="signup.html">Bepul boshlash</a>
+          </div>
+
+          <div class="plan plan-pro">
+            <h3>Pro</h3>
+            <p class="desc">Har kuni o‘qiydiganlar uchun.</p>
+            <p class="price">49&nbsp;000 <span>so‘m / oy</span></p>
+            <ul class="checks">
+              <li>Kuniga 30 tagacha AI so‘rovi</li>
+              <li>PDF va Word konspektlari</li>
+              <li>Testlar va kartochkalar</li>
+              <li>To‘liq progress analitikasi</li>
+            </ul>
+            <a class="btn btn-light" href="pro.html">Pro’ga obuna bo‘lish</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="biz-haqimizda">
+      <div class="container">
+        <div class="about-panel">
+        <div class="about-text">
+          <h2>Har bir o‘quvchiga <em>shaxsiy ustoz.</em></h2>
+          <p>EDUAI — o‘zbek tilidagi aqlli o‘quv platformasi. Maqsadimiz: sifatli ta’limni hamma uchun oson qilish.</p>
+        </div>
+
+        <div class="values">
+          <div class="value">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6z"/>
+                <path d="M8.5 9h7M8.5 12.5h4.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Sodda tilda</h3>
+              <p>Murakkab mavzular ham tushunarli bo‘ladi.</p>
+            </div>
+          </div>
+          <div class="value">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3.2 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Doim yoningizda</h3>
+              <p>Kechayu kunduz, istalgan joyda.</p>
+            </div>
+          </div>
+          <div class="value">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1.2" fill="#fff"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Sizga moslashadi</h3>
+              <p>Tezligingiz va darajangizga qarab.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq-section" id="savollar">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Ko‘p so‘raladigan <em>savollar.</em></h2>
+        </div>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Bepul sinash qanday ishlaydi?</summary>
+            <p>Ro‘yxatdan o‘ting va istalgan AI vositasidan jami 3 marta bepul foydalaning. Bank kartasi kerak emas. Bepul urinishlar bitta qurilmaga bir marta beriladi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Pro qanday to‘lanadi?</summary>
+            <p>Bir martalik to‘lov — 30 kunga. Kartangizdan avtomatik pul yechilmaydi: muddat tugagach, xohlasangiz yana to‘laysiz. To‘lov Payme, Click yoki Uzum orqali.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Pro’da qancha foydalanish mumkin?</summary>
+            <p>Kuniga 30 tagacha AI so‘rovi — barcha vositalar uchun jami. Natijalar, arxiv va kartochkalarni takrorlash cheklanmagan.</p>
+          </details>
+          <details class="faq-item">
+            <summary>AI javoblari doim to‘g‘rimi?</summary>
+            <p>Ko‘p hollarda to‘g‘ri va tushunarli, lekin AI ba’zan xato qilishi mumkin. Muhim ma’lumotlarni darslik yoki o‘qituvchingiz bilan tekshiring.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Savollarim va fayllarim kimga ko‘rinadi?</summary>
+            <p>Faqat sizga. Ular shaxsiy Arxivingizda saqlanadi va istalgan paytda o‘chirishingiz mumkin. Batafsil: <a href="privacy.html">Maxfiylik siyosati</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact-section" id="aloqa">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <h2>Savolingiz <em>bormi?</em></h2>
+            <p>Yozing — bir ish kuni ichida javob beramiz.</p>
+
+            <!-- Kontaktlar: js/site.js dagi EDUAI_CONTACT bilan bir xil bo‘lsin -->
+            <div class="contact-links">
+              <a class="contact-link" href="tel:+998938620604">
+                <span class="ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                </span>
+                <span><small>Telefon</small><strong>+998 93 862 06 04</strong></span>
+              </a>
+              <a class="contact-link" href="https://t.me/n7matov" target="_blank" rel="noopener">
+                <span class="ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3.3-4.2L19 19l2-15z"/><path d="M9 13.2L18 7"/></svg>
+                </span>
+                <span><small>Telegram</small><strong>@n7matov</strong></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Netlify Forms: xabarlar Netlify paneldagi Forms bo‘limiga tushadi -->
+          <form class="form" name="aloqa" method="POST" action="/api/contact" data-contact-form>
+            <p hidden><label>Bu maydonni to‘ldirmang: <input name="bot-field"></label></p>
+            <div class="row-2">
+              <div class="field">
+                <label for="name">Ismingiz</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="contact">Telefon yoki email</label>
+                <input id="contact" name="contact" type="text" autocomplete="email" maxlength="120" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="plan">Tarif</label>
+              <select id="plan" name="plan">
+                <option>Bepul sinov (3 marta)</option>
+                <option>Pro — 49 000 so‘m / oy</option>
+                <option>Shunchaki savol</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Xabar</label>
+              <textarea id="message" name="message" maxlength="2000"></textarea>
+            </div>
+            <p class="form-message" role="status" hidden></p>
+            <button class="btn btn-primary" type="submit">Yuborish <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="logo" href="index.html" aria-label="EDUAI — bosh sahifa">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="11" fill="#2E4268"/>
+            <path d="M9 16.5c3.6-1.3 7.2-1 13 1.6v14.4c-5.8-2.6-9.4-2.9-13-1.6z" fill="#fff"/>
+            <path d="M35 16.5c-3.6-1.3-7.2-1-13 1.6v14.4c5.8-2.6 9.4-2.9 13-1.6z" fill="#fff" opacity=".72"/>
+            <path d="M31 6.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F2E6D3"/>
+          </svg>
+          <span>EDU<b>AI</b></span>
+        </a>
+        <nav class="footer-links" aria-label="Pastki menyu">
+          <a href="features.html">Imkoniyatlar</a>
+          <a href="#narxlar">Narxlar</a>
+          <a href="about.html">Biz haqimizda</a>
+          <a href="#aloqa">Aloqa</a>
+        </nav>
+      </div>
+      <p class="copy">© 2026 EDUAI. Barcha huquqlar himoyalangan. · <a href="privacy.html">Maxfiylik siyosati</a> · <a href="terms.html">Foydalanish shartlari</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

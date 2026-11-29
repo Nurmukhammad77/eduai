@@ -1,0 +1,25 @@
+[Unit]
+Description=EDUAI (Spring Boot)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+User=eduai
+Group=eduai
+WorkingDirectory=/opt/eduai
+EnvironmentFile=/etc/eduai/eduai.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=60 -jar /opt/eduai/eduai.jar
+Restart=always
+RestartSec=5
+# Java exits with 143 when systemd stops it normally
+SuccessExitStatus=143
+
+# Hardening: the app can only write to its own folder and /tmp
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/eduai
+
+[Install]
+WantedBy=multi-user.target

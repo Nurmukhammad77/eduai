@@ -1,0 +1,6 @@
+# Caddy: gets and renews the HTTPS certificate for the domain automatically,
+# then passes every request to the Java app running inside the server.
+__DOMAIN__, www.__DOMAIN__ {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+}
