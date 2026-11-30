@@ -50,13 +50,16 @@ public class AuthController {
     private final RateLimiter limits;
     private final MailService mail;
     private final Settings settings;
+    private final uz.eduai.notify.Notifications notifications;
 
-    public AuthController(Db db, Sessions sessions, RateLimiter limits, MailService mail, Settings settings) {
+    public AuthController(Db db, Sessions sessions, RateLimiter limits, MailService mail, Settings settings,
+                          uz.eduai.notify.Notifications notifications) {
         this.db = db;
         this.sessions = sessions;
         this.limits = limits;
         this.mail = mail;
         this.settings = settings;
+        this.notifications = notifications;
     }
 
     // ---------- sign up / sign in / out ----------
@@ -84,8 +87,46 @@ public class AuthController {
         });
         if (!created) throw ApiException.code(422, "USER_ALREADY_EXISTS", "User already exists. Use another email.");
 
+        sendVerification(userId, email, name);
         sessions.start(userId, req, res);
         return Map.of("token", "", "user", loadUser(userId).toJson());
+    }
+
+    // ---------- email verification ----------
+
+    /**
+     * Sends the "confirm your email" link (24 hours). A verified email is what lets a password
+     * account become the site owner (ADMIN_EMAILS) and lifts the per-network free-use limit.
+     */
+    private void sendVerification(String userId, String email, String name) {
+        if (!mail.enabled()) return;
+        String token = Ids.random(32);
+        db.update("""
+                INSERT INTO "verification" ("id", "identifier", "value", "expiresAt", "createdAt", "updatedAt")
+                VALUES (?, ?, ?, NOW() + interval '24 hours', NOW(), NOW())""", Ids.id(), "verify-email:" + token, userId);
+        String url = settings.siteUrl() + "/api/auth/verify-email?token=" + token;
+        notifications.sendLater(MailService.verifyEmail(email, name, url));
+    }
+
+    @PostMapping("/send-verification-email")
+    public Map<String, Object> resendVerification(AuthUser user) {
+        if (user.emailVerified()) throw ApiException.code(400, "ALREADY_VERIFIED", "Email is already verified");
+        if (!mail.enabled()) throw ApiException.code(400, "EMAIL_DISABLED", "Email is not set up");
+        limits.check("verify-email:" + user.id(), 3600, 3);
+        sendVerification(user.id(), user.email(), user.name());
+        return Map.of("status", true);
+    }
+
+    /** The link in the email: marks the email verified, then shows the profile page. */
+    @GetMapping("/verify-email")
+    public ResponseEntity<Void> verifyEmail(@RequestParam(defaultValue = "") String token) {
+        Map<String, Object> v = token.isEmpty() ? null : db.row("""
+                DELETE FROM "verification" WHERE "identifier" = ? AND "expiresAt" > NOW() RETURNING "value\"""",
+                "verify-email:" + token);
+        if (v != null) {
+            db.update("UPDATE \"user\" SET \"emailVerified\" = true, \"updatedAt\" = NOW() WHERE \"id\" = ?", v.get("value"));
+        }
+        return ResponseEntity.status(302).header(HttpHeaders.LOCATION, "/profile?verified=" + (v != null ? "1" : "0")).build();
     }
 
     @PostMapping("/sign-in/email")

@@ -55,6 +55,7 @@ public class ProfileController {
         u.put("email", user.email());
         u.put("image", user.image());
         u.put("created_at", user.createdAt());
+        u.put("email_verified", user.emailVerified());
 
         Map<String, Object> subscription = new LinkedHashMap<>();
         subscription.put("plan", current.get("plan"));

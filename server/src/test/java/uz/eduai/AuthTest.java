@@ -122,12 +122,11 @@ class AuthTest {
         Browser stranger = new Browser(port);
         stranger.ip = "10.1.1.1";
         assertEquals(200, stranger.post("/api/auth/request-password-reset", Map.of("email", "reset@example.com", "redirectTo", "/reset")).status());
-        assertEquals(1, mail.outbox.size());
-        assertTrue(mail.outbox.get(0).subject().contains("parolni tiklash"));
+        assertEquals(1, resetMails().size());
         assertEquals(200, stranger.post("/api/auth/request-password-reset", Map.of("email", "nobody@example.com", "redirectTo", "/reset")).status());
-        assertEquals(1, mail.outbox.size(), "unknown email: same answer, no email");
+        assertEquals(1, resetMails().size(), "unknown email: same answer, no email");
 
-        Matcher m = Pattern.compile("https?://\\S+").matcher(mail.outbox.get(0).text());
+        Matcher m = Pattern.compile("https?://\\S+").matcher(resetMails().get(0).text());
         assertTrue(m.find());
         URI link = URI.create(m.group());
         assertTrue(link.toString().startsWith(TestSupport.SITE + "/api/auth/reset-password/"));
@@ -147,6 +146,45 @@ class AuthTest {
         assertEquals(302, stranger.get("/api/auth/reset-password/nope?callbackURL=/reset").status());
         assertTrue(stranger.get("/api/auth/reset-password/nope?callbackURL=https://evil.example/x").header("location").startsWith("/reset?error="),
                 "never redirects to another site");
+    }
+
+    private java.util.List<MailService.Mail> resetMails() {
+        return mail.outbox.stream().filter(m -> m.subject().contains("parolni tiklash")).toList();
+    }
+
+    private MailService.Mail waitForMail(String to, String subjectPart) throws InterruptedException {
+        for (int i = 0; i < 50; i++) {
+            var found = mail.outbox.stream().filter(m -> m.to().equals(to) && m.subject().contains(subjectPart)).toList();
+            if (!found.isEmpty()) return found.get(found.size() - 1);
+            Thread.sleep(100);
+        }
+        throw new AssertionError("no email \"" + subjectPart + "\" to " + to);
+    }
+
+    @Test
+    void emailVerificationLink() throws Exception {
+        Browser b = new Browser(port);
+        b.ip = "10.20.0.1";
+        b.signUp("verify-me@example.com");
+        var mailMsg = waitForMail("verify-me@example.com", "tasdiqlang");
+        Matcher m = Pattern.compile("https?://\\S+").matcher(mailMsg.text());
+        assertTrue(m.find());
+        URI link = URI.create(m.group());
+        assertEquals(TestSupport.SITE + "/api/auth/verify-email", link.getScheme() + "://" + link.getAuthority() + link.getPath());
+
+        assertTrue(!b.get("/api/profile").json().path("user").path("email_verified").asBoolean());
+        var go = b.get(link.getRawPath() + "?" + link.getRawQuery());
+        assertEquals(302, go.status());
+        assertEquals("/profile?verified=1", go.header("location"));
+        assertTrue(b.get("/api/profile").json().path("user").path("email_verified").asBoolean());
+        assertEquals("/profile?verified=0", b.get(link.getRawPath() + "?" + link.getRawQuery()).header("location"), "the link works once");
+        assertEquals("ALREADY_VERIFIED", b.post("/api/auth/send-verification-email", Map.of()).json().path("code").asText());
+
+        Browser other = new Browser(port);
+        other.ip = "10.20.0.2";
+        other.signUp("resend@example.com");
+        assertEquals(200, other.post("/api/auth/send-verification-email", Map.of()).status());
+        assertEquals(401, new Browser(port).post("/api/auth/send-verification-email", Map.of()).status());
     }
 
     @Test

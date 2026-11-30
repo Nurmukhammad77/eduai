@@ -105,7 +105,8 @@
         avatar.textContent = (p.user.name || p.user.email || "?").charAt(0).toUpperCase();
       }
       document.getElementById("pf-name").textContent = p.user.name;
-      document.getElementById("pf-email").textContent = p.user.email;
+      document.getElementById("pf-email").textContent = p.user.email + (p.user.email_verified ? " ✓" : "");
+      document.getElementById("verify-box").hidden = !!p.user.email_verified;
       document.getElementById("pf-since").textContent = "A’zo: " + date(p.user.created_at);
       document.getElementById("pf-name-input").value = p.user.name;
       var c = p.counts;
@@ -176,6 +177,31 @@
     r.checked = r.value === current;
     r.addEventListener("change", function () { if (window.EDUTheme) window.EDUTheme.set(r.value); });
   });
+
+  // Email verification: result of the emailed link (?verified=1|0) and "send again"
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var result = document.getElementById("verify-result");
+    if (params.has("verified")) {
+      var ok = params.get("verified") === "1";
+      result.textContent = ok ? "Emailingiz tasdiqlandi ✓" : "Tasdiqlash havolasi eskirgan yoki ishlatilgan. Yangisini so‘rang.";
+      result.classList.toggle("ok", ok);
+      result.hidden = false;
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    var btn = document.getElementById("verify-send");
+    btn.addEventListener("click", function () {
+      EDU.busy(btn, true, "Yuborilmoqda…");
+      EDU.api("/api/auth/send-verification-email", { method: "POST", json: {} }).then(function (res) {
+        EDU.busy(btn, false);
+        result.classList.toggle("ok", res.status === 200);
+        result.textContent = res.status === 200 ? "Xat yuborildi. Pochtangizni (va Spam papkasini) tekshiring."
+          : res.status === 429 ? "Juda ko‘p urinish. Bir soatdan so‘ng qayta urinib ko‘ring."
+          : "Xatni yuborib bo‘lmadi. Keyinroq urinib ko‘ring.";
+        result.hidden = false;
+      });
+    });
+  })();
 
   // Delete account
   document.getElementById("delete-form").addEventListener("submit", function (e) {

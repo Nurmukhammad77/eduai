@@ -2156,3 +2156,8 @@ html[data-theme="dark"] .page-hero .not-found-code { color: #2B3550; }
 html[data-theme="dark"] .danger-box { border-color: #5A3226; }
 html[data-theme="dark"] .danger-box > summary { color: #F3B9A3; }
 .site-notice { position: fixed; left: 50%; top: 92px; transform: translateX(-50%); z-index: 60; background: var(--ok-bg); color: var(--ok-fg); padding: 12px 20px; border-radius: 999px; box-shadow: var(--shadow-sm); font-weight: 600; max-width: calc(100% - 32px); text-align: center; }
+
+/* ---------- Profile: email verification ---------- */
+.verify-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; border-color: var(--warn-fg, #B7791F); background: var(--warn-bg, #FFF7E6); }
+.verify-box p { margin: 0; color: var(--warn-fg, #7A4E00); }
+.verify-note { margin-bottom: 16px; }

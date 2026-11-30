@@ -26,6 +26,7 @@ class AdminTest {
 
     @LocalServerPort int port;
     @Autowired JdbcTemplate jdbc;
+    @Autowired uz.eduai.auth.MailService mail;
 
     @Test
     void onlyTheVerifiedOwnerSeesThePanel() {
@@ -47,12 +48,20 @@ class AdminTest {
         // Someone registers the owner's address with a password (unverified): still no access.
         Browser boss = new Browser(port);
         boss.ip = "10.6.0.2";
-        String bossId = boss.signUp("boss@example.com");
+        boss.signUp("boss@example.com");
         assertEquals(404, boss.get("/api/admin/summary").status(), "unverified email is not enough");
         assertEquals(404, boss.get("/admin").status(), "unverified email: no page either");
 
-        // After signing in with Google the email is verified -> access.
-        jdbc.update("UPDATE \"user\" SET \"emailVerified\" = true WHERE id = ?", bossId);
+        // The owner confirms the email with the emailed link -> access, with email + password only.
+        String link = null;
+        for (int i = 0; i < 50 && link == null; i++) {
+            link = mail.outbox.stream().filter(m -> m.to().equals("boss@example.com") && m.subject().contains("tasdiqlang"))
+                    .map(m -> m.text().replaceAll("(?s).*?(http\\S+).*", "$1")).findFirst().orElse(null);
+            if (link == null) try { Thread.sleep(100); } catch (InterruptedException e) { throw new RuntimeException(e); }
+        }
+        java.net.URI uri = java.net.URI.create(link);
+        assertEquals(302, boss.get(uri.getRawPath() + "?" + uri.getRawQuery()).status());
+        assertEquals(200, boss.get("/admin").status(), "verified owner with a password account opens the page");
         new Browser(port).postForm("/api/contact", Map.of("name", "Aziz <b>", "contact", "+998901112233", "message", "Narx qancha?"));
         var r = boss.get("/api/admin/summary");
         assertEquals(200, r.status(), r.text());

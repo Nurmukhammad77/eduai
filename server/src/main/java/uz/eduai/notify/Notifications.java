@@ -60,6 +60,17 @@ public class Notifications {
         }
     }
 
+    /** Sends an email in the background (the request does not wait for the mail service). */
+    public void sendLater(MailService.Mail message) {
+        background.submit(() -> {
+            try {
+                mail.send(message);
+            } catch (Exception e) {
+                log.error("Email to {} failed", message.to(), e);
+            }
+        });
+    }
+
     // ---------- payment receipt ----------
 
     public void paymentReceipt(long paymentId) {

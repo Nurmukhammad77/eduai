@@ -95,6 +95,21 @@ public class MailService {
         }
     }
 
+    public static Mail verifyEmail(String to, String name, String url) {
+        String greeting = name == null || name.isBlank() ? "Salom!" : "Salom, " + name + "!";
+        String text = greeting + "\n\nEDUAI hisobingizdagi emailni tasdiqlash uchun havolani oching (24 soat amal qiladi):\n"
+                + url + "\n\nAgar EDUAI'da ro‘yxatdan o‘tmagan bo‘lsangiz, bu xatni e’tiborsiz qoldiring.\n\nEDUAI";
+        String html = """
+                <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#25262B">
+                  <p style="font-size:20px;font-weight:700;margin:0 0 16px">EDU<span style="color:#2E4268">AI</span></p>
+                  <p>%s</p>
+                  <p>EDUAI hisobingizdagi emailni tasdiqlash uchun tugmani bosing. Havola <strong>24 soat</strong> amal qiladi.</p>
+                  <p style="margin:28px 0"><a href="%s" style="background:#2E4268;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600">Emailni tasdiqlash</a></p>
+                  <p style="color:#5B5D66;font-size:14px">Agar EDUAI'da ro‘yxatdan o‘tmagan bo‘lsangiz, bu xatni e’tiborsiz qoldiring.</p>
+                </div>""".formatted(HtmlUtils.htmlEscape(greeting), HtmlUtils.htmlEscape(url));
+        return new Mail(to, "EDUAI — emailingizni tasdiqlang", text, html);
+    }
+
     public static Mail resetPassword(String to, String name, String url) {
         String greeting = name == null || name.isBlank() ? "Salom!" : "Salom, " + name + "!";
         String text = greeting + "\n\nEDUAI hisobingiz parolini tiklash uchun quyidagi havolani oching (1 soat amal qiladi):\n"

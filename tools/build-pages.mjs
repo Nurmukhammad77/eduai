@@ -379,6 +379,12 @@ ${limitBanner}
           <p>Hisobingiz, obunangiz va sozlamalar.</p>
         </div>
 
+        <p class="form-message verify-note" id="verify-result" role="status" hidden></p>
+        <div class="card-box verify-box" id="verify-box" hidden>
+          <p><strong>Emailingiz tasdiqlanmagan.</strong> Pochtangizga kelgan “Emailni tasdiqlash” xatidagi tugmani bosing.</p>
+          <button class="btn btn-ghost btn-sm" type="button" id="verify-send">Tasdiqlash xatini qayta yuborish</button>
+        </div>
+
         <div class="profile-top">
           <article class="card-box profile-card">
             <span class="profile-avatar" id="pf-avatar" aria-hidden="true"></span>
