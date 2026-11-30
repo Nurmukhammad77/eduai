@@ -10,7 +10,7 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/config
-    autoDeploy: true           # every push to GitHub updates the site
+    autoDeployTrigger: checksPass  # a push updates the site only after the GitHub tests pass
     envVars:
       # Filled in on the Render dashboard (never commit real values):
       - key: DATABASE_URL       # from Neon: postgresql://...neon.tech/neondb?sslmode=require

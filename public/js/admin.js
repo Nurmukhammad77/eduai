@@ -47,6 +47,7 @@
     var stats = document.getElementById("admin-stats");
     stats.textContent = "";
     [
+      ["Tashriflar (bugun)", t.views_today, t.views_7d + " ta oxirgi 7 kunda"],
       ["Foydalanuvchilar", t.users, "+" + t.users_7d + " oxirgi 7 kunda"],
       ["Faol Pro", t.pro_active, "obunachilar"],
       ["AI so‘rovlari", t.ai_today, t.ai_7d + " ta oxirgi 7 kunda"],
@@ -74,6 +75,25 @@
       row.appendChild(el("span", "admin-bar-num", x.uses));
       days.appendChild(row);
     });
+
+    var visits = document.getElementById("admin-visits");
+    visits.textContent = "";
+    var vmax = Math.max.apply(null, d.views_by_day.map(function (x) { return x.views; }).concat([1]));
+    if (!d.views_by_day.length) visits.appendChild(el("p", "admin-empty", "Hali tashrif yo‘q."));
+    d.views_by_day.forEach(function (x) {
+      var row = el("div", "admin-bar-row");
+      row.appendChild(el("span", "admin-bar-day", x.day.slice(5)));
+      var bar = el("span", "admin-bar");
+      bar.style.width = Math.max(2, Math.round(x.views / vmax * 100)) + "%";
+      row.appendChild(bar);
+      row.appendChild(el("span", "admin-bar-num", x.views + (x.signups ? " / +" + x.signups : "")));
+      visits.appendChild(row);
+    });
+
+    table("admin-pages", [
+      ["Sahifa", function (r) { return r.path; }],
+      ["Ko‘rishlar", function (r) { return r.views; }]
+    ], d.top_pages, "Hali ma’lumot yo‘q.");
 
     table("admin-messages", [
       ["Sana", function (r) { return date(r.created_at); }],

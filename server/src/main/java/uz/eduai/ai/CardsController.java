@@ -133,7 +133,7 @@ public class CardsController {
         Integer requested = QuizController.intOrNull(body.get("count"));
         int count = requested != null && List.of(10, 15, 20).contains(requested) ? requested : 10;
 
-        var params = ai.request(SYSTEM, DECK).addUserMessage(source + "\n\nMake " + count + " flashcards.");
+        var params = ai.request("cards", SYSTEM, DECK).addUserMessage(source + "\n\nMake " + count + " flashcards.");
         record NewDeck(String title, List<String[]> cards) {}
         AiService.Outcome<NewDeck> run = ai.run(user, "cards", req, params.build(), message -> {
             JsonNode deck = ai.jsonAnswer(message);

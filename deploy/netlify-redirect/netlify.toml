@@ -1,0 +1,10 @@
+# Old address eduai-uz.netlify.app -> the new site. Upload THIS folder to the old Netlify
+# project once (see deploy/BEPUL-HOSTING.md). Every page and link keeps its path.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "https://eduai-g0nz.onrender.com/:splat"
+  status = 301
+  force = true

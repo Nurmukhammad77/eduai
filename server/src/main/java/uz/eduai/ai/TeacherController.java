@@ -69,7 +69,7 @@ public class TeacherController {
         List<Msg> messages = parse(body.get("messages"));
         if (messages == null) throw ApiException.error(400, "invalid_messages");
 
-        MessageCreateParams.Builder params = ai.request(SYSTEM, null);
+        MessageCreateParams.Builder params = ai.request("teacher", SYSTEM, null);
         for (Msg m : messages) {
             if (m.role().equals("user")) params.addUserMessage(m.content());
             else params.addAssistantMessage(m.content());

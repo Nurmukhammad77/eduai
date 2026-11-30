@@ -29,7 +29,7 @@ class ToolsTest {
 
     @DynamicPropertySource
     static void props(DynamicPropertyRegistry r) {
-        TestSupport.configure(r, "tools_test", Map.of("FILE_KEEP_PER_USER", "2", "FILE_KEEP_DAYS", "30"));
+        TestSupport.configure(r, "tools_test", Map.of("FILE_KEEP_PER_USER", "2", "FILE_KEEP_DAYS", "30", "AI_MODEL_QUIZ", "claude-haiku-5-5"));
     }
 
     @LocalServerPort int port;
@@ -149,6 +149,10 @@ class ToolsTest {
         Browser a = proUser("study@example.com");
         var r = a.post("/api/quiz", Map.of("topic", "Kasrlar", "count", "10"));
         assertEquals(200, r.status(), r.text());
+        var quizCall = MockApi.callsTo("/v1/messages").get(MockApi.callsTo("/v1/messages").size() - 1);
+        assertEquals("claude-haiku-5-5", quizCall.json().path("model").asText(), "AI_MODEL_QUIZ picks the quiz model");
+        assertTrue(!quizCall.json().has("fallbacks") && quizCall.headers().get("anthropic-beta") == null,
+                "Haiku gets no refusal-fallback parameter (it would reject it)");
         assertEquals(1, r.json().path("quiz").path("questions").size(), "questions without 4 options are dropped");
         assertEquals(400, a.post("/api/quiz", Map.of("topic", "")).status());
         assertEquals(400, a.post("/api/quiz", Map.of("material", "x".repeat(30_001))).status());
@@ -159,6 +163,9 @@ class ToolsTest {
 
         r = a.post("/api/cards", Map.of("topic", "Inglizcha so'zlar", "count", 15));
         assertEquals(201, r.status(), r.text());
+        var cardsCall = MockApi.callsTo("/v1/messages").get(MockApi.callsTo("/v1/messages").size() - 1);
+        assertEquals("claude-opus-5-5", cardsCall.json().path("model").asText(), "other tools keep AI_MODEL");
+        assertEquals("default", cardsCall.json().path("fallbacks").asText());
         assertEquals(2, r.json().path("deck").path("total").asInt(), "empty cards are dropped");
         long deck = r.json().path("deck").path("id").asLong();
         var decks = a.get("/api/cards").json().path("decks");

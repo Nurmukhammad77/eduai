@@ -58,7 +58,7 @@ public class QuizController {
         Integer requested = intOrNull(body.get("count"));
         int count = requested != null && requested == 10 ? 10 : 5;
 
-        var params = ai.request(SYSTEM, QUIZ).addUserMessage(source + "\n\nWrite a test with " + count + " questions.");
+        var params = ai.request("quiz", SYSTEM, QUIZ).addUserMessage(source + "\n\nWrite a test with " + count + " questions.");
         AiService.Outcome<Map<String, Object>> run = ai.run(user, "quiz", req, params.build(), message -> {
             JsonNode quiz = ai.jsonAnswer(message);
             if (quiz == null) return null;

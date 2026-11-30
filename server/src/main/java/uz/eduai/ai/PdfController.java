@@ -90,7 +90,7 @@ public class PdfController {
                 : "Make study notes for this document. The student wants to focus on: " + f;
 
         byte[] bytes = file.getBytes();
-        MessageCreateParams.Builder params = ai.request(SYSTEM, NOTES);
+        MessageCreateParams.Builder params = ai.request("pdf", SYSTEM, NOTES);
         if (kind.equals("pdf")) {
             DocumentBlockParam doc = DocumentBlockParam.builder()
                     .source(Base64PdfSource.builder().data(Base64.getEncoder().encodeToString(bytes)).build())

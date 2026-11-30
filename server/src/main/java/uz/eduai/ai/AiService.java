@@ -71,20 +71,33 @@ public class AiService {
         return client;
     }
 
-    /** A request with the model, effort "low" and (optionally) a JSON answer format. */
-    public MessageCreateParams.Builder request(String system, Map<String, Object> jsonSchema) {
+    /** Models that accept the server-side refusal fallback ("fallbacks": "default"). */
+    private static final java.util.Set<String> FALLBACK_MODELS = java.util.Set.of(
+            "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5");
+
+    /**
+     * The model for one tool: AI_MODEL_TEACHER / _PDF / _QUIZ / _CARDS, else AI_MODEL
+     * (default claude-opus-5-5). Lets cheap tools run on claude-haiku-5-5 while others stay larger.
+     */
+    public String modelFor(String feature) {
+        return settings.get("AI_MODEL_" + feature.toUpperCase(java.util.Locale.ROOT), settings.aiModel());
+    }
+
+    /** A request with the tool's model, effort "low" and (optionally) a JSON answer format. */
+    public MessageCreateParams.Builder request(String feature, String system, Map<String, Object> jsonSchema) {
         OutputConfig.Builder output = OutputConfig.builder().effort(OutputConfig.Effort.LOW);
         if (jsonSchema != null) {
             JsonOutputFormat.Schema.Builder schema = JsonOutputFormat.Schema.builder();
             jsonSchema.forEach((k, v) -> schema.putAdditionalProperty(k, JsonValue.from(v)));
             output.format(JsonOutputFormat.builder().schema(schema.build()).build());
         }
+        String model = modelFor(feature);
         MessageCreateParams.Builder b = MessageCreateParams.builder()
-                .model(settings.aiModel())
+                .model(model)
                 .maxTokens(16000L)
                 .system(system)
                 .outputConfig(output.build());
-        if (!"0".equals(settings.get("AI_REFUSAL_FALLBACK"))) {
+        if (FALLBACK_MODELS.contains(model) && !"0".equals(settings.get("AI_REFUSAL_FALLBACK"))) {
             // If Claude declines a request, the API retries it on a fallback model
             // instead of returning a refusal (server-side fallback, beta).
             b.putAdditionalHeader("anthropic-beta", "server-side-fallback-2026-07-01");

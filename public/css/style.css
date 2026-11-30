@@ -2140,7 +2140,7 @@ html[data-theme="dark"] .page-hero .not-found-code { color: #2B3550; }
 .admin-table td { overflow-wrap: anywhere; }
 .admin-empty { color: var(--ink-3); }
 .admin-bars { display: grid; gap: 6px; max-width: 640px; }
-.admin-bar-row { display: grid; grid-template-columns: 44px 1fr 40px; align-items: center; gap: 10px; font-size: .85rem; }
+.admin-bar-row { display: grid; grid-template-columns: 44px 1fr 64px; align-items: center; gap: 10px; font-size: .85rem; }
 .admin-bar { height: 10px; border-radius: 6px; background: var(--navy); display: block; }
 .admin-bar-num { text-align: right; color: var(--ink-2); }
 

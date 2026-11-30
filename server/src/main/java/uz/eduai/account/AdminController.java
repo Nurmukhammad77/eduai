@@ -43,6 +43,8 @@ public class AdminController {
                   (SELECT count(*)::int FROM payments WHERE status = 'paid') AS payments_paid,
                   (SELECT COALESCE(sum(amount), 0)::bigint FROM payments WHERE status = 'paid') AS revenue_uzs,
                   (SELECT count(*)::int FROM contact_messages) AS messages,
+                  (SELECT COALESCE(sum(views), 0)::int FROM page_views WHERE day = (NOW() AT TIME ZONE 'Asia/Tashkent')::date) AS views_today,
+                  (SELECT COALESCE(sum(views), 0)::int FROM page_views WHERE day > (NOW() AT TIME ZONE 'Asia/Tashkent')::date - 7) AS views_7d,
                   (SELECT count(*)::int FROM documents) AS documents,
                   (SELECT COALESCE(sum(octet_length(data)), 0)::bigint FROM document_files) AS file_bytes,
                   pg_database_size(current_database())::bigint AS database_bytes""".formatted(DAY_START)));
@@ -60,6 +62,16 @@ public class AdminController {
         out.put("messages", db.rows("""
                 SELECT created_at, name, contact, plan, message
                 FROM contact_messages ORDER BY created_at DESC LIMIT 50"""));
+        out.put("views_by_day", db.rows("""
+                SELECT to_char(day, 'YYYY-MM-DD') AS day, sum(views)::int AS views,
+                       (SELECT count(*)::int FROM "user" u
+                        WHERE (u."createdAt" AT TIME ZONE 'Asia/Tashkent')::date = page_views.day) AS signups
+                FROM page_views WHERE day > (NOW() AT TIME ZONE 'Asia/Tashkent')::date - 14
+                GROUP BY day ORDER BY day"""));
+        out.put("top_pages", db.rows("""
+                SELECT path, sum(views)::int AS views FROM page_views
+                WHERE day > (NOW() AT TIME ZONE 'Asia/Tashkent')::date - 7
+                GROUP BY path ORDER BY views DESC LIMIT 10"""));
         out.put("ai_by_day", db.rows("""
                 SELECT to_char((created_at AT TIME ZONE 'Asia/Tashkent')::date, 'YYYY-MM-DD') AS day, count(*)::int AS uses
                 FROM ai_usage WHERE created_at >= NOW() - interval '14 days'

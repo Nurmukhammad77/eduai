@@ -55,6 +55,7 @@ public final class TestSupport {
         registry.add("ANTHROPIC_API_KEY", () -> "test-key");
         registry.add("ANTHROPIC_BASE_URL", () -> MockApi.url());
         registry.add("MAIL_TRANSPORT", () -> "json");
+        registry.add("MAINTENANCE_ON_START", () -> "0");
         extra.forEach((k, v) -> registry.add(k, () -> v));
     }
 

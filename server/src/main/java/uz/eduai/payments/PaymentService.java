@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import uz.eduai.core.Db;
 import uz.eduai.core.Settings;
+import uz.eduai.notify.Notifications;
 
 /**
  * Shared payment logic: granting or taking back Pro when a payment completes or is
@@ -32,7 +33,10 @@ public class PaymentService {
     private final ObjectMapper json;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
-    public PaymentService(Db db, Settings settings, ObjectMapper json) {
+    private final Notifications notifications;
+
+    public PaymentService(Db db, Settings settings, ObjectMapper json, Notifications notifications) {
+        this.notifications = notifications;
         this.db = db;
         this.settings = settings;
         this.json = json;
@@ -56,6 +60,7 @@ public class PaymentService {
                       SET plan = 'pro',
                           pro_until = GREATEST(COALESCE(user_plans.pro_until, NOW()), NOW()) + make_interval(days => ?),
                           updated_at = NOW()""", p.get("user_id"), p.get("days"), p.get("days"));
+            notifications.paymentReceipt(paymentId); // emailed after the transaction commits
             return true;
         });
     }

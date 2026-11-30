@@ -80,3 +80,47 @@ SELECT ip, count(*) FROM ai_usage GROUP BY ip ORDER BY 2 DESC;
 
 Agar hamma so'rovlarda **bir xil** ip bo'lsa — menga ayting, bitta sozlama qo'shamiz
 (`CLIENT_IP_HEADER`). Har xil bo'lsa — hammasi joyida.
+
+---
+
+## AI modeli (narx)
+
+| Kalit | Qiymat | Izoh |
+|---|---|---|
+| `AI_MODEL` | `claude-haiku-5-5` | Eng arzon (tavsiya). Bo'lmasa `claude-sonnet-5-5` yoki `claude-opus-5-5` |
+| `AI_MODEL_PDF`, `AI_MODEL_TEACHER`, `AI_MODEL_QUIZ`, `AI_MODEL_CARDS` | model nomi | Faqat bitta vositani boshqa modelga o'tkazish (masalan PDF'ni Sonnet'ga) |
+
+## Testlar va yangilanish
+
+Har safar GitHub'ga yangi kod yuklanganda GitHub 30 ta testni o'zi ishlatadi (GitHub → repo → **Actions** → "Tests").
+Render saytni **faqat testlar o'tsa** yangilaydi (`autoDeployTrigger: checksPass`).
+Sayt yangilanmasa — Actions'da qizil ❌ bor-yo'qligini qarang.
+
+## Haftalik zaxira nusxa (bir marta sozlanadi)
+
+1. GitHub → `eduai` repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+   - `DATABASE_URL` — Neon manzili (Render'dagi bilan bir xil)
+   - `BACKUP_PASSWORD` — o'zingiz o'ylagan uzun parol. **Uni yo'qotmang** — busiz zaxirani ochib bo'lmaydi.
+2. Tekshirish: **Actions** → **Database backup** → **Run workflow**. Yashil ✅ bo'lsa, run ichida **Artifacts** da shifrlangan fayl turadi.
+3. Keyin har yakshanba 03:00 da o'zi ishlaydi, nusxalar 90 kun saqlanadi.
+
+**Tiklash** (kerak bo'lib qolsa, men bilan birga qiling): Artifacts'dan faylni yuklab olish →
+`gpg --decrypt eduai-SANA.dump.gpg > eduai.dump` → `pg_restore --no-owner --clean -d "NEON_MANZIL" eduai.dump`.
+
+## Sayt ishlashini kuzatish (UptimeRobot, bepul)
+
+1. https://uptimerobot.com → bepul ro'yxatdan o'ting.
+2. **New monitor** → turi **HTTP(s)** → URL: `https://eduai-g0nz.onrender.com/api/config` → interval **5 minutes** → **Create**.
+3. Sayt ishlamay qolsa, emailingizga xabar keladi. Shu tekshiruv saytni "uxlab qolishdan" ham saqlaydi
+   (bitta xizmat butun oy ishlasa ~720 soat — Render'ning bepul 750 soati ichida).
+
+## Avtomatik ishlar (serverning o'zi)
+
+- Har 6 soatda: muddati o'tgan sessiya va tokenlarni tozalash; Pro'si 3 kun ichida tugaydiganlarga eslatma xati.
+- To'lov o'tishi bilan: foydalanuvchiga "to'lov qabul qilindi" xati.
+- Admin panelda: kunlik tashriflar, yangi foydalanuvchilar, eng ko'p ochilgan sahifalar (shaxsiy ma'lumotsiz).
+
+## Eski Netlify sayti
+
+Netlify kreditlari yangilanganda `deploy/netlify-redirect` papkasini eski Netlify loyihasiga yuklaymiz —
+`eduai-uz.netlify.app` dagi har bir sahifa yangi saytga yo'naltiriladi.
