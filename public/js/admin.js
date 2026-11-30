@@ -125,7 +125,7 @@
 
   fetch("/api/admin/summary", { credentials: "same-origin" })
     .then(function (r) {
-      if (r.status === 401) { window.location.replace("/login"); return null; }
+      if (r.status === 401) { window.location.replace("/login?next=/admin"); return null; }
       if (r.status === 404) { status.textContent = "Bu sahifa faqat administrator uchun."; return null; }
       if (!r.ok) throw new Error(r.status);
       return r.json();

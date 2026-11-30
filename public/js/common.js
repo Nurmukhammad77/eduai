@@ -83,7 +83,10 @@
     document.dispatchEvent(new CustomEvent("eduai:usage", { detail: usage }));
   }
 
-  function toLogin() { window.location.replace("login.html"); }
+  function toLogin() {
+    // come back to this page after signing in
+    window.location.replace("/login?next=" + encodeURIComponent(window.location.pathname.replace(/\.html$/, "")));
+  }
 
   // fetch wrapper: always resolves to { status, data }; sends the user to login on 401.
   // Read-only (GET) requests are retried once on a server or network error.

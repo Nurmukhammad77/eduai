@@ -4,6 +4,10 @@
   if (!form) return;
 
   var mode = form.getAttribute("data-auth"); // "signup" | "login"
+
+  // Where to go after signing in: ?next=/admin (only pages on this site), else the dashboard.
+  var nextParam = new URLSearchParams(window.location.search).get("next") || "";
+  var next = /^\/[a-z0-9\-\/]*$/i.test(nextParam) && nextParam.indexOf("//") === -1 ? nextParam : "/app";
   var message = form.querySelector(".form-message");
   var button = form.querySelector('button[type="submit"]');
   var label = button.firstChild.textContent;
@@ -11,7 +15,7 @@
   // Already signed in? Go straight to the app.
   fetch("/api/auth/get-session", { credentials: "same-origin" })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) { if (data && data.user) window.location.replace("app.html"); })
+    .then(function (data) { if (data && data.user) window.location.replace(next); })
     .catch(function () {});
 
   function show(text) {
@@ -35,7 +39,7 @@
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ provider: "google", callbackURL: "/app", errorCallbackURL: "/login?error=google" })
+        body: JSON.stringify({ provider: "google", callbackURL: next, errorCallbackURL: "/login?error=google" })
       })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (data) {
@@ -100,7 +104,7 @@
     })
       .then(function (response) {
         if (response.ok) {
-          window.location.assign("app.html");
+          window.location.assign(next);
           return;
         }
         return response.json().catch(function () { return {}; }).then(function (data) {
