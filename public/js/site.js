@@ -181,3 +181,40 @@ var EDUAI_CONTACT = {
     });
   });
 })();
+
+// Public pages (home, features, about, legal, admin): a signed-in visitor sees
+// "Bosh panel" instead of "Kirish" / "Bepul boshlash".
+(function () {
+  var actions = document.querySelector(".site-header .nav-actions");
+  var login = document.querySelector(".site-header .nav-login");
+  if (!actions || !login) return;
+  fetch("/api/auth/get-session", { credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.user) return;
+      login.textContent = "Profil";
+      login.setAttribute("href", "/profile");
+      var cta = actions.querySelector(".btn");
+      if (cta) {
+        cta.textContent = "Bosh panel";
+        cta.setAttribute("href", "/app");
+      }
+      document.querySelectorAll('.mobile-menu a[href="login.html"], .mobile-menu a[href="/login.html"]').forEach(function (a) {
+        a.textContent = "Bosh panel";
+        a.setAttribute("href", "/app");
+      });
+    })
+    .catch(function () {});
+})();
+
+// After an account was deleted (profile page sends the visitor here).
+(function () {
+  if (!/[?&]hisob=ochirildi/.test(window.location.search)) return;
+  var note = document.createElement("div");
+  note.className = "site-notice";
+  note.setAttribute("role", "status");
+  note.textContent = "Hisobingiz va ma’lumotlaringiz o‘chirildi.";
+  document.body.insertBefore(note, document.body.firstChild);
+  window.history.replaceState(null, "", window.location.pathname);
+  setTimeout(function () { note.remove(); }, 6000);
+})();

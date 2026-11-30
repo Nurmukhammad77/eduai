@@ -53,8 +53,8 @@ public class AdminController {
                 FROM "user" u LEFT JOIN user_plans p ON p.user_id = u."id"
                 ORDER BY u."createdAt" DESC LIMIT 50"""));
         out.put("payments", db.rows("""
-                SELECT p.id, u."email", p.provider, p.amount, p.status, p.created_at, p.paid_at
-                FROM payments p JOIN "user" u ON u."id" = p.user_id
+                SELECT p.id, COALESCE(u."email", '(o''chirilgan hisob)') AS email, p.provider, p.amount, p.status, p.created_at, p.paid_at
+                FROM payments p LEFT JOIN "user" u ON u."id" = p.user_id
                 WHERE p.status <> 'created'
                 ORDER BY p.created_at DESC LIMIT 50"""));
         out.put("messages", db.rows("""

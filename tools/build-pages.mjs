@@ -453,6 +453,23 @@ ${limitBanner}
         <div class="profile-footer">
           <button class="btn btn-ghost" type="button" id="pf-logout">Hisobdan chiqish</button>
         </div>
+
+        <details class="card-box danger-box" id="delete-box">
+          <summary>Hisobni o‘chirish</summary>
+          <p class="muted">Hisobingiz, Arxiv (suhbatlar va fayllar), test natijalari va kartochkalar butunlay o‘chiriladi. Buni qaytarib bo‘lmaydi. Faol Pro obuna ham bekor bo‘ladi — pul qaytarilmaydi. To‘lovlar haqidagi yozuvlar qonun talabi bilan sizning ismingizsiz saqlanadi.</p>
+          <form class="mini-form" id="delete-form">
+            <div class="field">
+              <label for="pf-delete-email">Tasdiqlash uchun emailingizni yozing</label>
+              <input id="pf-delete-email" name="email" type="email" autocomplete="off" required>
+            </div>
+            <div class="field" id="pf-delete-password-field" hidden>
+              <label for="pf-delete-password">Parolingiz</label>
+              <input id="pf-delete-password" name="password" type="password" autocomplete="current-password">
+            </div>
+            <p class="form-message" role="status" hidden></p>
+            <button class="btn btn-danger btn-sm" type="submit">Hisobni butunlay o‘chirish</button>
+          </form>
+        </details>
       </section>`,
   },
 ];

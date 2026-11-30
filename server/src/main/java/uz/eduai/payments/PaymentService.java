@@ -48,6 +48,7 @@ public class PaymentService {
                     UPDATE payments SET status = 'paid', paid_at = NOW()
                     WHERE id = ? AND status <> 'paid' RETURNING user_id, days""", paymentId);
             if (p == null) return false;
+            if (p.get("user_id") == null) return true; // the account was deleted: record the payment, no plan to extend
             db.update("""
                     INSERT INTO user_plans (user_id, plan, pro_until, updated_at)
                     VALUES (?, 'pro', NOW() + make_interval(days => ?), NOW())
@@ -65,6 +66,7 @@ public class PaymentService {
             Map<String, Object> p = db.row("""
                     UPDATE payments SET status = 'cancelled' WHERE id = ? AND status = 'paid' RETURNING user_id, days""", paymentId);
             if (p == null) return false;
+            if (p.get("user_id") == null) return true;
             db.update("""
                     UPDATE user_plans SET pro_until = pro_until - make_interval(days => ?), updated_at = NOW()
                     WHERE user_id = ? AND pro_until IS NOT NULL""", p.get("days"), p.get("user_id"));

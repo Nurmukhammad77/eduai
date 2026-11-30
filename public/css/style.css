@@ -2143,3 +2143,16 @@ html[data-theme="dark"] .page-hero .not-found-code { color: #2B3550; }
 .admin-bar-row { display: grid; grid-template-columns: 44px 1fr 40px; align-items: center; gap: 10px; font-size: .85rem; }
 .admin-bar { height: 10px; border-radius: 6px; background: var(--navy); display: block; }
 .admin-bar-num { text-align: right; color: var(--ink-2); }
+
+/* ---------- Profile: delete account ---------- */
+.danger-box { margin-top: 32px; border-color: #E7B4A6; }
+.danger-box > summary { cursor: pointer; font-weight: 600; color: #B0412A; list-style: none; }
+.danger-box > summary::-webkit-details-marker { display: none; }
+.danger-box > summary::before { content: "▸ "; }
+.danger-box[open] > summary::before { content: "▾ "; }
+.danger-box .muted { margin: 12px 0 16px; }
+.btn-danger { background: #B0412A; color: #fff; border-color: #B0412A; }
+.btn-danger:hover { background: #973521; }
+html[data-theme="dark"] .danger-box { border-color: #5A3226; }
+html[data-theme="dark"] .danger-box > summary { color: #F3B9A3; }
+.site-notice { position: fixed; left: 50%; top: 92px; transform: translateX(-50%); z-index: 60; background: var(--ok-bg); color: var(--ok-fg); padding: 12px 20px; border-radius: 999px; box-shadow: var(--shadow-sm); font-weight: 600; max-width: calc(100% - 32px); text-align: center; }

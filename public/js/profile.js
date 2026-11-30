@@ -84,6 +84,7 @@
     }).join("");
     document.getElementById("password-box").hidden = p.login_methods.indexOf("password") === -1;
     document.getElementById("pf-link-google").hidden = !googleOn || p.login_methods.indexOf("google") !== -1;
+    document.getElementById("pf-delete-password-field").hidden = p.login_methods.indexOf("password") === -1;
   }
 
   function load() {
@@ -174,6 +175,31 @@
   document.querySelectorAll('input[name="theme"]').forEach(function (r) {
     r.checked = r.value === current;
     r.addEventListener("change", function () { if (window.EDUTheme) window.EDUTheme.set(r.value); });
+  });
+
+  // Delete account
+  document.getElementById("delete-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.currentTarget;
+    var email = form.elements.email.value.trim().toLowerCase();
+    var needsPassword = !document.getElementById("pf-delete-password-field").hidden;
+    if (!email) return show(form, "Emailingizni yozing.");
+    if (needsPassword && !form.elements.password.value) return show(form, "Parolingizni kiriting.");
+    if (!window.confirm("Hisobingiz va barcha ma’lumotlaringiz butunlay o‘chiriladi. Davom etasizmi?")) return;
+    var btn = form.querySelector("button[type=submit]");
+    EDU.busy(btn, true, "O‘chirilmoqda…");
+    EDU.api("/api/account/delete", { method: "POST", json: { email: email, password: form.elements.password.value } }).then(function (res) {
+      if (res.status === 200) {
+        window.location.replace("index.html?hisob=ochirildi");
+        return;
+      }
+      EDU.busy(btn, false);
+      var code = res.data && res.data.code;
+      if (code === "EMAIL_MISMATCH") show(form, "Email hisobingizdagi email bilan bir xil emas.");
+      else if (code === "INVALID_PASSWORD") show(form, "Parol noto‘g‘ri.");
+      else if (res.status === 429) show(form, "Juda ko‘p urinish. Birozdan so‘ng qayta urinib ko‘ring.");
+      else show(form, "Hisobni o‘chirib bo‘lmadi. Qaytadan urinib ko‘ring.");
+    });
   });
 
   // Logout
