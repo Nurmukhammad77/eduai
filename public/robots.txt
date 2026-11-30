@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://eduai-uz.netlify.app/sitemap.xml
+Sitemap: https://eduai-g0nz.onrender.com/sitemap.xml

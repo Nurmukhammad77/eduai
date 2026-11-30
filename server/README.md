@@ -79,6 +79,8 @@ Java'ga doimiy ishlaydigan server kerak (Netlify Java'ni ishga tushira olmaydi).
 | `PRO_PRICE_UZS` | Narx (standart 49000) | yo'q |
 | `PRO_DAILY_LIMIT`, `FREE_DEVICE_LIMIT`, `FREE_IP_DAILY`, `FREE_GLOBAL_DAILY` | Limitlar (30 / 3 / 20 / 300) | yo'q |
 | `AI_REFUSAL_FALLBACK` | `0` = Claude rad etsa, boshqa modelga o'tkazmaslik | yo'q |
+| `ADMIN_EMAILS` | Admin panel (`/admin`) ochiladigan email(lar), vergul bilan. Email Google orqali tasdiqlangan bo'lishi shart | yo'q |
+| `FILE_KEEP_PER_USER`, `FILE_KEEP_DAYS` | Yuklangan asl fayllarni saqlash: har bir foydalanuvchiga oxirgi 20 ta, 30 kungacha (konspektlar qoladi) | yo'q |
 | `TRUSTED_ORIGINS` | Qo'shimcha domenlar (vergul bilan) | yo'q |
 
 Kalitlarni hech qachon kodga yoki chatga yozmang — faqat hostingning "Environment" bo'limiga.

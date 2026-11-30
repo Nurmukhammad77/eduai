@@ -10,7 +10,7 @@ const header = src
   .replace(' aria-current="page"', "");
 const footer = src.slice(src.indexOf("  <!-- ============ FOOTER ============ -->"), src.indexOf("</body>"));
 
-const UPDATED = "2026-yil 27-noyabr";
+const UPDATED = "2026-yil 30-noyabr";
 
 const page = (file, title, description, body) =>
   writeFileSync(
@@ -54,7 +54,7 @@ page(
   "Maxfiylik siyosati",
   "EDUAI qaysi ma’lumotlarni yig‘adi, ulardan qanday foydalanadi va qanday himoya qiladi.",
   `
-          <p>Ushbu siyosat EDUAI platformasi (eduai-uz.netlify.app) qaysi ma’lumotlarni yig‘ishi, ulardan qanday foydalanishi va qanday himoya qilishini tushuntiradi.</p>
+          <p>Ushbu siyosat EDUAI platformasi qaysi ma’lumotlarni yig‘ishi, ulardan qanday foydalanishi va qanday himoya qilishini tushuntiradi.</p>
 
           <h2>1. Qaysi ma’lumotlarni yig‘amiz</h2>
           <ul>
@@ -77,9 +77,10 @@ page(
           <p>Ma’lumotlaringizni sotmaymiz va reklama uchun boshqalarga bermaymiz.</p>
 
           <h2>3. AI va yuklangan fayllar</h2>
-          <p>Savollaringiz, kiritgan matnlaringiz va yuklagan fayllaringiz javob tayyorlash uchun Netlify AI Gateway orqali Anthropic kompaniyasining Claude modeliga yuboriladi.</p>
+          <p>Savollaringiz, kiritgan matnlaringiz va yuklagan fayllaringiz javob tayyorlash uchun Anthropic kompaniyasining Claude modeliga yuboriladi. Ular faqat javob tayyorlash uchun ishlatiladi.</p>
           <ul>
             <li>AI Teacher suhbatlaringiz, yuklagan fayllaringiz (PDF, Word, matn) va ularning konspektlari sizning <strong>Arxiv</strong> bo‘limingizda saqlanadi, shunda ularga keyin qaytishingiz mumkin.</li>
+            <li>Yuklagan asl faylingiz 30 kun saqlanadi (eng ko‘pi bilan oxirgi 20 ta fayl), so‘ng o‘chiriladi; uning konspekti esa Arxivda qoladi.</li>
             <li>Arxivdagi istalgan suhbat yoki faylni o‘zingiz istalgan vaqtda o‘chirishingiz mumkin; o‘chirilgan fayl serverimizdan ham o‘chiriladi.</li>
             <li>Siz yaratgan kartochkalar va test natijalari hisobingizda saqlanadi.</li>
           </ul>
@@ -87,9 +88,11 @@ page(
           <h2>4. Ma’lumotlar qayerda saqlanadi va kimlar bilan ulashiladi</h2>
           <p>Xizmatni ishlatish uchun quyidagi provayderlardan foydalanamiz:</p>
           <ul>
-            <li><strong>Netlify</strong> — sayt hostingi, ma’lumotlar bazasi (PostgreSQL) va yuklangan fayllar ombori (Netlify Blobs).</li>
+            <li><strong>Render</strong> — sayt va server hostingi (Germaniya, Frankfurt).</li>
+            <li><strong>Neon</strong> — ma’lumotlar bazasi (PostgreSQL) va yuklangan fayllar (Germaniya, Frankfurt).</li>
+            <li><strong>Anthropic</strong> — AI javoblarini tayyorlash (AQSh).</li>
+            <li><strong>Brevo</strong> — xizmat xatlarini yuborish, masalan parolni tiklash xati (Yevropa Ittifoqi).</li>
             <li><strong>Payme, Click, Uzum Bank</strong> — Pro obuna to‘lovlarini qabul qilish (siz tanlagan tizim).</li>
-            <li><strong>Anthropic</strong> — AI javoblarini tayyorlash (Netlify AI Gateway orqali).</li>
             <li><strong>Google</strong> — agar Google orqali kirishni tanlasangiz; shuningdek sayt shriftlari Google Fonts orqali yuklanadi.</li>
           </ul>
           <p>Qonun talab qilgan hollardan tashqari ma’lumotlaringizni boshqa uchinchi tomonlarga bermaymiz.</p>
@@ -118,7 +121,7 @@ page(
   "Foydalanish shartlari",
   "EDUAI platformasidan foydalanish shartlari.",
   `
-          <p>EDUAI platformasidan (eduai-uz.netlify.app) foydalanish orqali siz quyidagi shartlarga rozilik bildirasiz.</p>
+          <p>EDUAI platformasidan foydalanish orqali siz quyidagi shartlarga rozilik bildirasiz.</p>
 
           <h2>1. Xizmat haqida</h2>
           <p>EDUAI — o‘qishga yordam beruvchi AI platformasi: AI Teacher, Smart PDF, AI Test Generator, Smart Flashcards va Progress Analytics.</p>

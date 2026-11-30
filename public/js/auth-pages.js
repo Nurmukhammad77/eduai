@@ -107,7 +107,7 @@
           if (response.status === 429) return show("Juda ko‘p urinish. Bir daqiqadan so‘ng qayta urinib ko‘ring.");
           if (response.status === 404) {
             // Opened from a local copy (no server) instead of the live site
-            message.innerHTML = 'Kirish faqat haqiqiy saytda ishlaydi: <a href="https://eduai-uz.netlify.app/login">eduai-uz.netlify.app</a>';
+            message.innerHTML = 'Kirish faqat haqiqiy saytda ishlaydi: <a href="https://eduai-g0nz.onrender.com/login">eduai-g0nz.onrender.com</a>';
             message.hidden = false;
             return;
           }

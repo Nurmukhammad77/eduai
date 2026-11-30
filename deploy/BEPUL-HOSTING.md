@@ -65,6 +65,7 @@ Kodda o'zgartirish bo'lsa — menga ayting: men GitHub'ga yuklayman, Render **o'
 | `BREVO_API_KEY`, `MAIL_FROM` | "Parolni unutdim" xatlari. Render bepul tarifda Gmail (SMTP) portlarini bloklaydi, shuning uchun xatlar Brevo orqali yuboriladi (kuniga 300 ta bepul). `MAIL_FROM` — Brevo'da tasdiqlangan email |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google bilan kirish. Google Console'da redirect URI: `https://eduai-xxxx.onrender.com/api/auth/callback/google` |
 | `CONTACT_EMAIL` | Aloqa formasidagi xabarlar emailga ham kelsin |
+| `ADMIN_EMAILS` | Sizning Gmail manzilingiz — `/admin` panelini faqat siz ko'rasiz (Google orqali kirgan bo'lishingiz kerak) |
 
 Kalit qo'shilgach Render serverni o'zi qayta ishga tushiradi.
 

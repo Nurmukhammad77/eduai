@@ -29,7 +29,7 @@ class ToolsTest {
 
     @DynamicPropertySource
     static void props(DynamicPropertyRegistry r) {
-        TestSupport.configure(r, "tools_test", Map.of());
+        TestSupport.configure(r, "tools_test", Map.of("FILE_KEEP_PER_USER", "2", "FILE_KEEP_DAYS", "30"));
     }
 
     @LocalServerPort int port;
@@ -119,6 +119,29 @@ class ToolsTest {
 
         assertEquals(200, a.delete("/api/archive/document?id=" + doc).status());
         assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM document_files WHERE document_id = ?", Integer.class, doc));
+    }
+
+    @Test
+    void oldUploadsAreRemovedButNotesStay() {
+        Browser a = proUser("files@example.com");
+        long[] docs = new long[3];
+        for (int i = 0; i < 3; i++) {
+            var r = a.postFile("/api/pdf", "dars" + i + ".txt", "text/plain", ("Matn " + i).getBytes(StandardCharsets.UTF_8));
+            assertEquals(200, r.status(), r.text());
+            docs[i] = r.json().path("document_id").asLong();
+        }
+        // keep only the newest 2 files per user (FILE_KEEP_PER_USER=2 in this test)
+        assertEquals(404, a.get("/api/archive/file?id=" + docs[0]).status(), "oldest original file removed");
+        assertTrue(!a.get("/api/archive/document?id=" + docs[0]).json().path("document").path("has_file").asBoolean());
+        assertEquals("Fotosintez", a.get("/api/archive/document?id=" + docs[0]).json().path("document").path("notes").path("title").asText(),
+                "the notes stay in the archive");
+        assertEquals(200, a.get("/api/archive/file?id=" + docs[2]).status());
+
+        // files older than 30 days are removed at the next upload (anyone's)
+        jdbc.update("UPDATE documents SET created_at = NOW() - interval '31 days' WHERE id = ?", docs[2]);
+        proUser("files2@example.com").postFile("/api/pdf", "x.txt", "text/plain", "Matn".getBytes(StandardCharsets.UTF_8));
+        assertEquals(404, a.get("/api/archive/file?id=" + docs[2]).status(), "31-day-old file removed");
+        assertEquals(200, a.get("/api/archive/file?id=" + docs[1]).status(), "recent file kept");
     }
 
     @Test

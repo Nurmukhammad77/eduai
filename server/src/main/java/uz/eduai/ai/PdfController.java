@@ -66,11 +66,13 @@ public class PdfController {
     private final AiService ai;
     private final Db db;
     private final ObjectMapper json;
+    private final uz.eduai.core.Settings settings;
 
-    public PdfController(AiService ai, Db db, ObjectMapper json) {
+    public PdfController(AiService ai, Db db, ObjectMapper json, uz.eduai.core.Settings settings) {
         this.ai = ai;
         this.db = db;
         this.json = json;
+        this.settings = settings;
     }
 
     @PostMapping("/api/pdf")
@@ -116,6 +118,7 @@ public class PdfController {
         });
 
         Long documentId = save(user.id(), file, bytes, run.result());
+        pruneFiles(user.id());
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("notes", run.result());
         out.put("usage", run.usage());
@@ -180,6 +183,31 @@ public class PdfController {
         } catch (Exception e) {
             log.error("[pdf] archive save failed", e);
             return null;
+        }
+    }
+
+    /**
+     * Original uploads live in the database, and the free database is small (1 GB).
+     * Keep each user's newest FILE_KEEP_PER_USER files (default 20) and nothing older than
+     * FILE_KEEP_DAYS (default 30). The notes stay in the archive; only the original file goes.
+     */
+    private void pruneFiles(String userId) {
+        int perUser = settings.getInt("FILE_KEEP_PER_USER", 20);
+        int days = settings.getInt("FILE_KEEP_DAYS", 30);
+        try {
+            db.update("""
+                    DELETE FROM document_files f USING documents d
+                    WHERE f.document_id = d.id AND d.user_id = ?
+                      AND d.id NOT IN (SELECT id FROM documents WHERE user_id = ? AND blob_key IS NOT NULL
+                                       ORDER BY created_at DESC, id DESC LIMIT ?)""", userId, userId, perUser);
+            db.update("""
+                    DELETE FROM document_files f USING documents d
+                    WHERE f.document_id = d.id AND d.created_at < NOW() - make_interval(days => ?)""", days);
+            db.update("""
+                    UPDATE documents SET blob_key = NULL
+                    WHERE blob_key = 'db' AND NOT EXISTS (SELECT 1 FROM document_files f WHERE f.document_id = documents.id)""");
+        } catch (Exception e) {
+            log.error("[pdf] file cleanup failed", e);
         }
     }
 

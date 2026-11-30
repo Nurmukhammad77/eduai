@@ -2,11 +2,12 @@
 // sitemap.xml + robots.txt. Run it LAST, after the other generators:
 //   node tools/apply-seo.mjs public
 // Safe to run again: the tags live between <!-- seo --> and <!-- /seo -->.
-// When the site moves to its own domain, change SITE below and run again.
+// When the site moves to its own domain, pass it as the second argument (or change SITE below).
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const SITE = "https://eduai-uz.netlify.app";
+// The live address. Override: node tools/apply-seo.mjs public https://eduai.uz
+const SITE = (process.argv[3] || process.env.SITE_URL || "https://eduai-g0nz.onrender.com").replace(/\/+$/, "");
 const dir = process.argv[2] || "public";
 
 // Public pages that search engines should index, in sitemap order.
