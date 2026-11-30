@@ -1,6 +1,5 @@
 package uz.eduai.account;
 
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -10,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 import uz.eduai.auth.AuthUser;
 import uz.eduai.core.ApiException;
 import uz.eduai.core.Db;
-import uz.eduai.core.Settings;
 
 /**
  * /api/admin/summary — the owner's overview: users, AI use, payments, contact messages,
@@ -22,11 +20,11 @@ import uz.eduai.core.Settings;
 public class AdminController {
 
     private final Db db;
-    private final Settings settings;
+    private final AdminAccess access;
 
-    public AdminController(Db db, Settings settings) {
+    public AdminController(Db db, AdminAccess access) {
         this.db = db;
-        this.settings = settings;
+        this.access = access;
     }
 
     @GetMapping("/api/admin/summary")
@@ -82,9 +80,6 @@ public class AdminController {
     private static final String DAY_START = "(date_trunc('day', NOW() AT TIME ZONE 'Asia/Tashkent') AT TIME ZONE 'Asia/Tashkent')";
 
     private void requireAdmin(AuthUser user) {
-        String list = settings.get("ADMIN_EMAILS");
-        boolean listed = list != null && Arrays.stream(list.split(","))
-                .map(e -> e.trim().toLowerCase()).anyMatch(e -> e.equals(user.email()));
-        if (!listed || !user.emailVerified()) throw ApiException.error(404, "not_found");
+        if (!access.isAdmin(user)) throw ApiException.error(404, "not_found");
     }
 }

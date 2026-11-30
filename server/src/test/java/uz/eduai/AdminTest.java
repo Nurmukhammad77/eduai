@@ -30,17 +30,26 @@ class AdminTest {
     @Test
     void onlyTheVerifiedOwnerSeesThePanel() {
         assertEquals(401, new Browser(port).get("/api/admin/summary").status(), "not signed in");
+        var anon = new Browser(port).get("/admin");
+        assertEquals(302, anon.status(), "signed out: sent to sign in, then back");
+        assertEquals("/login?next=/admin", anon.header("location"));
+        assertEquals(302, new Browser(port).get("/admin.html").status(), "the .html address is guarded too");
 
         Browser student = new Browser(port);
         student.ip = "10.6.0.1";
         student.signUp("student@example.com");
         assertEquals(404, student.get("/api/admin/summary").status(), "ordinary users get 404, as if it did not exist");
+        var studentPage = student.get("/admin");
+        assertEquals(404, studentPage.status(), "the page itself is hidden from other users");
+        assertTrue(studentPage.text().contains("topilmadi") && !studentPage.text().contains("admin.js"));
+        assertEquals(404, student.get("/admin.html").status());
 
         // Someone registers the owner's address with a password (unverified): still no access.
         Browser boss = new Browser(port);
         boss.ip = "10.6.0.2";
         String bossId = boss.signUp("boss@example.com");
         assertEquals(404, boss.get("/api/admin/summary").status(), "unverified email is not enough");
+        assertEquals(404, boss.get("/admin").status(), "unverified email: no page either");
 
         // After signing in with Google the email is verified -> access.
         jdbc.update("UPDATE \"user\" SET \"emailVerified\" = true WHERE id = ?", bossId);

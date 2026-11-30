@@ -15,8 +15,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import org.springframework.http.HttpHeaders;
+
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import uz.eduai.account.AdminAccess;
+import uz.eduai.auth.AuthUser;
+import uz.eduai.auth.Sessions;
 
 /**
  * Pages without ".html" (/app, /login, /reset?token=...) like Netlify served them,
@@ -26,6 +32,32 @@ import jakarta.servlet.http.HttpServletRequest;
 public class PagesController implements ErrorController {
 
     private static final Map<String, String> cache = new ConcurrentHashMap<>();
+
+    private final Sessions sessions;
+    private final AdminAccess adminAccess;
+
+    public PagesController(Sessions sessions, AdminAccess adminAccess) {
+        this.sessions = sessions;
+        this.adminAccess = adminAccess;
+    }
+
+    /**
+     * The admin page itself is served only to the owner (not just its data):
+     * signed out -> sign-in page (then back here); anyone else -> the normal 404 page.
+     */
+    @GetMapping({"/admin", "/admin.html"})
+    public ResponseEntity<String> admin(HttpServletRequest req, HttpServletResponse res) {
+        AuthUser user = sessions.current(req, res);
+        if (user == null) {
+            return ResponseEntity.status(302).header(HttpHeaders.LOCATION, "/login?next=/admin")
+                    .cacheControl(CacheControl.noStore()).build();
+        }
+        if (!adminAccess.isAdmin(user)) return notFoundPage();
+        return ResponseEntity.ok().contentType(MediaType.TEXT_HTML)
+                .cacheControl(CacheControl.noStore().cachePrivate())
+                .header("X-Robots-Tag", "noindex")
+                .body(load("admin"));
+    }
 
     @GetMapping("/{page:[a-z0-9-]+}")
     public ResponseEntity<String> page(@PathVariable String page) {
