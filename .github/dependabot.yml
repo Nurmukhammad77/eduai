@@ -1,0 +1,13 @@
+# GitHub checks the libraries every week and opens a pull request when one has
+# a security fix. Merge it only when the "Tests" check is green.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /server
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

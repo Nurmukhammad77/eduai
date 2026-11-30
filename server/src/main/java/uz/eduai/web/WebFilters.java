@@ -36,6 +36,19 @@ public class WebFilters {
                 res.setHeader("X-Frame-Options", "DENY");
                 res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
                 res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+                // Scripts only from this site; even if someone slipped HTML into a page,
+                // the browser would refuse to run it. Fonts from Google Fonts, avatars from Google.
+                res.setHeader("Content-Security-Policy", String.join("; ",
+                        "default-src 'self'",
+                        "script-src 'self'",
+                        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+                        "font-src 'self' https://fonts.gstatic.com",
+                        "img-src 'self' data: https:",
+                        "connect-src 'self'",
+                        "object-src 'none'",
+                        "base-uri 'self'",
+                        "form-action 'self'",
+                        "frame-ancestors 'none'"));
                 if (settings.secureCookies()) res.setHeader("Strict-Transport-Security", "max-age=31536000");
                 if (req.getRequestURI().startsWith("/api/")) res.setHeader("Cache-Control", "no-store");
                 chain.doFilter(req, res);

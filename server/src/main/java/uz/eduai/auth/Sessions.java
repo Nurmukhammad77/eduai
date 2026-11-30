@@ -29,10 +29,15 @@ public class Sessions {
 
     private final Db db;
     private final Settings settings;
+    private final uz.eduai.account.AdminAccess adminAccess;
+    private final uz.eduai.notify.Notifications notifications;
 
-    public Sessions(Db db, Settings settings) {
+    public Sessions(Db db, Settings settings, uz.eduai.account.AdminAccess adminAccess,
+                    uz.eduai.notify.Notifications notifications) {
         this.db = db;
         this.settings = settings;
+        this.adminAccess = adminAccess;
+        this.notifications = notifications;
     }
 
     /** Starts a session for the user and sets the cookie. */
@@ -47,6 +52,26 @@ public class Sessions {
                 Client.ip(req), agent == null ? null : agent.substring(0, Math.min(agent.length(), 300)), userId);
         setCookie(res, token, LIFETIME);
         req.removeAttribute(ATTR);
+        alertIfAdmin(userId, Client.ip(req), agent, now);
+    }
+
+    /** Every sign-in to the owner's account is emailed to the owner, so a stolen password is noticed. */
+    private void alertIfAdmin(String userId, String ip, String agent, Instant when) {
+        try {
+            Map<String, Object> row = db.row("""
+                    SELECT "id", "name", "email", "emailVerified", "image", "createdAt", "updatedAt"
+                    FROM "user" WHERE "id" = ?""", userId);
+            if (row == null || !adminAccess.isAdmin(AuthUser.from(row, null))) return;
+            String text = "EDUAI admin hisobingizga kirildi.\n\nVaqt: "
+                    + uz.eduai.notify.Notifications.uzDate(when) + " "
+                    + java.time.format.DateTimeFormatter.ofPattern("HH:mm").format(when.atZone(java.time.ZoneId.of("Asia/Tashkent")))
+                    + " (Toshkent)\nTarmoq manzili: " + (ip == null ? "noma'lum" : ip)
+                    + "\nBrauzer: " + (agent == null ? "noma'lum" : agent.substring(0, Math.min(agent.length(), 120)))
+                    + "\n\nAgar bu siz bo'lmasangiz, darhol parolingizni o'zgartiring: " + settings.siteUrl() + "/forgot\n\nEDUAI";
+            notifications.sendLater(new MailService.Mail((String) row.get("email"), "EDUAI — admin hisobiga kirildi", text, null));
+        } catch (Exception e) {
+            // the alert must never block signing in
+        }
     }
 
     /** The signed-in user, or null. Sessions in active use are extended to 30 days. */

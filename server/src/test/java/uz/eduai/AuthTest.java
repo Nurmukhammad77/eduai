@@ -219,6 +219,7 @@ class AuthTest {
         assertTrue(home.text().contains("EDUAI"));
         assertEquals("nosniff", home.header("x-content-type-options"));
         assertEquals("DENY", home.header("x-frame-options"));
+        assertTrue(home.header("content-security-policy").contains("script-src 'self'"), "scripts only from this site");
 
         var login = b.get("/login");
         assertEquals(200, login.status());

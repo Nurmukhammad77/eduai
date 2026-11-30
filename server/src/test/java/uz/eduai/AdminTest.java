@@ -62,6 +62,20 @@ class AdminTest {
         java.net.URI uri = java.net.URI.create(link);
         assertEquals(302, boss.get(uri.getRawPath() + "?" + uri.getRawQuery()).status());
         assertEquals(200, boss.get("/admin").status(), "verified owner with a password account opens the page");
+
+        // Every sign-in to the owner account is emailed to the owner.
+        Browser elsewhere = new Browser(port);
+        elsewhere.ip = "10.6.0.9";
+        assertEquals(200, elsewhere.post("/api/auth/sign-in/email", Map.of("email", "boss@example.com", "password", "password123")).status());
+        boolean alerted = false;
+        for (int i = 0; i < 50 && !alerted; i++) {
+            alerted = mail.outbox.stream().anyMatch(m -> m.to().equals("boss@example.com") && m.subject().contains("admin hisobiga kirildi")
+                    && m.text().contains("10.6.0.9"));
+            if (!alerted) try { Thread.sleep(100); } catch (InterruptedException e) { throw new RuntimeException(e); }
+        }
+        assertTrue(alerted, "owner gets a sign-in alert with the network address");
+        long studentAlerts = mail.outbox.stream().filter(m -> m.to().equals("student@example.com") && m.subject().contains("admin")).count();
+        assertEquals(0, studentAlerts, "ordinary users get no admin alerts");
         new Browser(port).postForm("/api/contact", Map.of("name", "Aziz <b>", "contact", "+998901112233", "message", "Narx qancha?"));
         var r = boss.get("/api/admin/summary");
         assertEquals(200, r.status(), r.text());
