@@ -10,7 +10,7 @@ const header = src
   .replace(' aria-current="page"', "");
 const footer = src.slice(src.indexOf("  <!-- ============ FOOTER ============ -->"), src.indexOf("</body>"));
 
-const UPDATED = "2026-yil 30-noyabr";
+const UPDATED = "2026-yil 11-dekabr";
 
 const page = (file, title, description, body) =>
   writeFileSync(
@@ -77,7 +77,7 @@ page(
           <p>Ma’lumotlaringizni sotmaymiz va reklama uchun boshqalarga bermaymiz.</p>
 
           <h2>3. AI va yuklangan fayllar</h2>
-          <p>Savollaringiz, kiritgan matnlaringiz va yuklagan fayllaringiz javob tayyorlash uchun Anthropic kompaniyasining Claude modeliga yuboriladi. Ular faqat javob tayyorlash uchun ishlatiladi.</p>
+          <p>Savollaringiz, kiritgan matnlaringiz va yuklagan fayllaringiz javob tayyorlash uchun Anthropic kompaniyasining Claude modeliga yuboriladi. So‘rovlar Claude’ga Experiential Labs AI shlyuzi (gateway) orqali yetkaziladi. Ular faqat javob tayyorlash uchun ishlatiladi.</p>
           <ul>
             <li>AI Teacher suhbatlaringiz, yuklagan fayllaringiz (PDF, Word, matn) va ularning konspektlari sizning <strong>Arxiv</strong> bo‘limingizda saqlanadi, shunda ularga keyin qaytishingiz mumkin.</li>
             <li>Yuklagan asl faylingiz 30 kun saqlanadi (eng ko‘pi bilan oxirgi 20 ta fayl), so‘ng o‘chiriladi; uning konspekti esa Arxivda qoladi.</li>
@@ -91,6 +91,7 @@ page(
             <li><strong>Render</strong> — sayt va server hostingi (Germaniya, Frankfurt).</li>
             <li><strong>Neon</strong> — ma’lumotlar bazasi (PostgreSQL) va yuklangan fayllar (Germaniya, Frankfurt).</li>
             <li><strong>Anthropic</strong> — AI javoblarini tayyorlash (AQSh).</li>
+            <li><strong>Experiential Labs</strong> — AI so‘rovlarini Anthropic’ga yetkazuvchi shlyuz. So‘rovlar xizmat ko‘rsatish va xavfsizlik uchun ularning qoidalariga ko‘ra qisqa muddat saqlanishi mumkin.</li>
             <li><strong>Brevo</strong> — xizmat xatlarini yuborish, masalan parolni tiklash xati (Yevropa Ittifoqi).</li>
             <li><strong>Payme, Click, Uzum Bank</strong> — Pro obuna to‘lovlarini qabul qilish (siz tanlagan tizim).</li>
             <li><strong>Google</strong> — agar Google orqali kirishni tanlasangiz; shuningdek sayt shriftlari Google Fonts orqali yuklanadi.</li>

@@ -67,6 +67,7 @@ Java'ga doimiy ishlaydigan server kerak (Netlify Java'ni ishga tushira olmaydi).
 | `DATABASE_URL` | PostgreSQL: `postgres://user:parol@host:5432/db?sslmode=require` | ha |
 | `SITE_URL` | Saytning manzili, masalan `https://eduai.uz` (havolalar, cookie, Google) | ha |
 | `ANTHROPIC_API_KEY` | Claude kaliti (console.anthropic.com). Netlify'dagi AI Gateway endi yo'q | AI uchun |
+| `ANTHROPIC_BASE_URL` | Boshqa Claude-mos manzil, masalan `https://api.experientiallabs.ai` (Experiential Labs shlyuzi) | yo'q |
 | `AI_MODEL` | Standart: `claude-opus-5-5` | yo'q |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | "Google orqali kirish" | yo'q |
 | `SMTP_USER`, `SMTP_PASS` | Gmail va App password — "Parolni unutdim" | yo'q |

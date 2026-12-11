@@ -90,6 +90,21 @@ Agar hamma so'rovlarda **bir xil** ip bo'lsa — menga ayting, bitta sozlama qo'
 | `AI_MODEL` | `claude-haiku-5-5` | Eng arzon (tavsiya). Bo'lmasa `claude-sonnet-5-5` yoki `claude-opus-5-5` |
 | `AI_MODEL_PDF`, `AI_MODEL_TEACHER`, `AI_MODEL_QUIZ`, `AI_MODEL_CARDS` | model nomi | Faqat bitta vositani boshqa modelga o'tkazish (masalan PDF'ni Sonnet'ga) |
 
+### Experiential Labs orqali (hozirgi usul)
+
+AI so'rovlari Anthropic'ga to'g'ridan-to'g'ri emas, Experiential Labs shlyuzi orqali boradi.
+Kod o'zgarmaydi, faqat Render → Environment'da:
+
+| Kalit | Qiymat |
+|---|---|
+| `ANTHROPIC_API_KEY` | platform.experientiallabs.ai → API keys dagi `xpl_...` kalit |
+| `ANTHROPIC_BASE_URL` | `https://api.experientiallabs.ai` |
+| `AI_MODEL` | `claude-haiku-5-5` |
+
+- AI xarajati Experiential hisobidagi kreditdan yechiladi: balansni kuzatib turing.
+- Ularning sozlamalarida **no training** ("require_no_training") ni yoqib qo'ying: o'quvchi matnlari AI o'qitishga ketmasin.
+- Anthropic'ning o'z kalitiga qaytish: `ANTHROPIC_BASE_URL` ni o'chiring va `ANTHROPIC_API_KEY` ga `sk-ant-...` kalitni qo'ying.
+
 ## Testlar va yangilanish
 
 Har safar GitHub'ga yangi kod yuklanganda GitHub 30 ta testni o'zi ishlatadi (GitHub → repo → **Actions** → "Tests").

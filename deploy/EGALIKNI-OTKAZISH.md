@@ -40,7 +40,7 @@ Foydalanuvchilar, to'lovlar va arxiv shu bazada — u bilan birga o'tadi.
 
 | Xizmat | Nima qiladi |
 |---|---|
-| Anthropic (AI) | o'z hisobini ochadi, `ANTHROPIC_API_KEY` ni almashtiradi (AI xarajati endi unga tushadi) |
+| AI (Experiential Labs yoki Anthropic) | o'z hisobini ochadi, `ANTHROPIC_API_KEY` ni (kerak bo'lsa `ANTHROPIC_BASE_URL` ni ham) almashtiradi (AI xarajati endi unga tushadi) |
 | Brevo (xatlar) | o'z hisobi, `BREVO_API_KEY` va `MAIL_FROM` ni almashtiradi |
 | Google bilan kirish | o'z Google Cloud loyihasida OAuth client ochadi, `GOOGLE_CLIENT_ID/SECRET` ni almashtiradi (yoki siz uni Google Cloud loyihangizga **Owner** qilib qo'shasiz) |
 | UptimeRobot | o'z hisobida monitor qo'shadi |
